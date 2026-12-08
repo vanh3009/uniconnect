@@ -1,5 +1,18 @@
 # UniConnect – Node.js + MySQL (bản chạy trên Vercel)
 
+## Cập nhật website (dành cho người phát triển)
+Website chạy tại https://toanmva.xyz. Repo này đã nối với Vercel: mỗi lần push lên nhánh `main`, Vercel tự build và đưa bản mới lên web sau khoảng một phút.
+
+1. `git clone https://github.com/vanh3009/uniconnect.git`
+2. Sửa code rồi commit.
+3. `git push origin main`
+4. Xem dấu tích cạnh commit trên GitHub: tích xanh là bản mới đã lên web, dấu đỏ là build lỗi và web vẫn chạy bản cũ.
+
+Lưu ý:
+- Push lên `main` là lên web thật ngay, không qua bước duyệt. Push lên nhánh khác không làm thay đổi web thật.
+- Mật khẩu database và các khóa nằm trong Environment Variables của Vercel, không nằm trong repo. Đừng commit `db-config.json` đã điền hay file `.env`.
+- Chạy thử trên máy: `npm install`, điền thông tin một MySQL riêng vào `db-config.json`, rồi `npm start`. Đừng dùng database thật để thử.
+
 ## Triển khai lên Vercel
 1. Đưa toàn bộ thư mục này lên GitHub (`db-config.json` đã bị `.gitignore`, đừng đưa mật khẩu lên GitHub).
 2. Vercel → Add New → Project → chọn repo. **Framework Preset: Other**, để trống Build/Output (đã cấu hình trong `vercel.json`).
