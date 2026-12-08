@@ -1,0 +1,1025 @@
+[
+ {
+  "t": "Lập trình viên Web Fresher",
+  "co": "Sao Mai Software",
+  "f": "Công nghệ",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "10–14 triệu",
+  "k": [
+   "HTML",
+   "CSS",
+   "JavaScript",
+   "Node.js"
+  ],
+  "dl": "2026-12-20",
+  "d": "Phát triển website và API cho khách hàng trong nước, làm việc theo nhóm nhỏ có người hướng dẫn.",
+  "b": "Review lương 6 tháng, laptop công ty, đào tạo kỹ năng"
+ },
+ {
+  "t": "Kiểm thử phần mềm (Tester)",
+  "co": "Việt Tín Software",
+  "f": "Công nghệ",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "9–13 triệu",
+  "k": [
+   "Test case",
+   "SQL",
+   "Postman"
+  ],
+  "dl": "2027-03-31",
+  "d": "Viết kịch bản kiểm thử, kiểm tra chức năng web và ứng dụng di động, báo lỗi cho đội phát triển.",
+  "b": "Thưởng dự án, hỗ trợ thi chứng chỉ ISTQB"
+ },
+ {
+  "t": "Phân tích dữ liệu thực tập",
+  "co": "Lam Sơn Data",
+  "f": "Công nghệ",
+  "ty": "Thực tập",
+  "c": "Đà Nẵng",
+  "s": "4–6 triệu",
+  "k": [
+   "Excel",
+   "SQL",
+   "Power BI"
+  ],
+  "dl": "2027-06-30",
+  "d": "Làm sạch dữ liệu, xây dựng báo cáo và biểu đồ cho phòng kinh doanh.",
+  "b": "Có mentor kèm cặp, ưu tiên nhận việc chính thức"
+ },
+ {
+  "t": "Kế toán tổng hợp Fresher",
+  "co": "An Phát Trading",
+  "f": "Kế toán",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "8–11 triệu",
+  "k": [
+   "Excel",
+   "MISA",
+   "Thuế"
+  ],
+  "dl": "2027-01-15",
+  "d": "Hạch toán chứng từ, theo dõi công nợ, lập báo cáo thuế hằng tháng.",
+  "b": "Thưởng lễ tết, bảo hiểm đầy đủ"
+ },
+ {
+  "t": "Chuyên viên Digital Marketing",
+  "co": "Hương Việt Foods",
+  "f": "Marketing",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "9–13 triệu",
+  "k": [
+   "Facebook Ads",
+   "Google Analytics",
+   "SEO"
+  ],
+  "dl": "2027-04-30",
+  "d": "Lên kế hoạch và chạy quảng cáo, theo dõi hiệu quả chiến dịch, đề xuất cải thiện.",
+  "b": "Thưởng theo doanh số, môi trường trẻ"
+ },
+ {
+  "t": "Content Creator",
+  "co": "Lam Sơn Media",
+  "f": "Marketing",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "8–12 triệu",
+  "k": [
+   "Viết nội dung",
+   "TikTok",
+   "Canva"
+  ],
+  "dl": "2027-07-31",
+  "d": "Lên ý tưởng và sản xuất nội dung cho fanpage, TikTok và website thương hiệu.",
+  "b": "Làm việc linh hoạt, được đào tạo kỹ năng quay dựng"
+ },
+ {
+  "t": "Nhân viên kinh doanh",
+  "co": "Đại Nam Distribution",
+  "f": "Kinh doanh – Thương mại",
+  "ty": "Fresher",
+  "c": "Hải Phòng",
+  "s": "8–15 triệu",
+  "k": [
+   "Giao tiếp",
+   "Đàm phán",
+   "Excel"
+  ],
+  "dl": "2027-02-28",
+  "d": "Tìm kiếm và chăm sóc khách hàng doanh nghiệp, báo giá và theo dõi đơn hàng.",
+  "b": "Lương cứng cộng hoa hồng không giới hạn"
+ },
+ {
+  "t": "Nhân viên chăm sóc khách hàng",
+  "co": "Việt Tín Telecom",
+  "f": "Kinh doanh – Thương mại",
+  "ty": "Fresher",
+  "c": "Đà Nẵng",
+  "s": "7–10 triệu",
+  "k": [
+   "Giao tiếp",
+   "Xử lý tình huống",
+   "Tin học văn phòng"
+  ],
+  "dl": "2027-05-31",
+  "d": "Tư vấn và hỗ trợ khách hàng qua điện thoại, chat và email.",
+  "b": "Phụ cấp ca tối, đào tạo sản phẩm"
+ },
+ {
+  "t": "Nhân viên bán hàng bán thời gian",
+  "co": "Siêu thị Minh Châu",
+  "f": "Kinh doanh – Thương mại",
+  "ty": "Bán thời gian",
+  "c": "Hà Nội",
+  "s": "25–30 nghìn/giờ",
+  "k": [
+   "Giao tiếp",
+   "Nhanh nhẹn"
+  ],
+  "dl": "2026-12-20",
+  "d": "Sắp xếp hàng hóa, tư vấn và thanh toán cho khách, làm theo ca phù hợp lịch học.",
+  "b": "Chọn ca linh hoạt, giảm giá nhân viên"
+ },
+ {
+  "t": "Nhà thiết kế đồ họa",
+  "co": "Lam Sơn Media",
+  "f": "Thiết kế",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "8–12 triệu",
+  "k": [
+   "Photoshop",
+   "Illustrator",
+   "Figma"
+  ],
+  "dl": "2027-03-31",
+  "d": "Thiết kế ấn phẩm truyền thông, banner và bộ nhận diện thương hiệu cho khách hàng.",
+  "b": "Cần có portfolio, thưởng dự án"
+ },
+ {
+  "t": "Biên tập video",
+  "co": "Sao Việt Studio",
+  "f": "Truyền thông – Báo chí",
+  "ty": "Thực tập",
+  "c": "Hà Nội",
+  "s": "3–5 triệu",
+  "k": [
+   "Premiere",
+   "CapCut",
+   "Kể chuyện bằng hình ảnh"
+  ],
+  "dl": "2027-06-30",
+  "d": "Dựng video ngắn cho mạng xã hội, hỗ trợ quay phim tại sự kiện.",
+  "b": "Được thực hành thiết bị chuyên nghiệp"
+ },
+ {
+  "t": "Nhân viên nhân sự – hành chính",
+  "co": "Bảo Long Group",
+  "f": "Nhân sự – Hành chính",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "8–11 triệu",
+  "k": [
+   "Word",
+   "Excel",
+   "Giao tiếp"
+  ],
+  "dl": "2027-01-15",
+  "d": "Quản lý hồ sơ nhân viên, chấm công, hỗ trợ tuyển dụng và tổ chức sự kiện nội bộ.",
+  "b": "Du lịch công ty hằng năm, bảo hiểm đầy đủ"
+ },
+ {
+  "t": "Điều dưỡng viên mới ra trường",
+  "co": "Bệnh viện Phương Đông",
+  "f": "Y tế – Dược",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "9–12 triệu",
+  "k": [
+   "Chăm sóc bệnh nhân",
+   "Chứng chỉ hành nghề"
+  ],
+  "dl": "2027-04-30",
+  "d": "Chăm sóc bệnh nhân nội trú, theo dõi dấu hiệu sinh tồn, hỗ trợ bác sĩ.",
+  "b": "Đào tạo chuyên môn, phụ cấp trực đêm"
+ },
+ {
+  "t": "Dược sĩ bán thuốc",
+  "co": "Nhà thuốc Tâm An",
+  "f": "Y tế – Dược",
+  "ty": "Fresher",
+  "c": "Đà Nẵng",
+  "s": "9–12 triệu",
+  "k": [
+   "Chứng chỉ dược",
+   "Tư vấn thuốc"
+  ],
+  "dl": "2027-07-31",
+  "d": "Tư vấn và bán thuốc theo toa, quản lý tồn kho và hạn dùng.",
+  "b": "Thưởng doanh số, đào tạo sản phẩm"
+ },
+ {
+  "t": "Giáo viên tiếng Anh",
+  "co": "Trung tâm Ngoại ngữ Sao Mai",
+  "f": "Giáo dục",
+  "ty": "Bán thời gian",
+  "c": "TP. Hồ Chí Minh",
+  "s": "150–220 nghìn/giờ",
+  "k": [
+   "IELTS",
+   "Giảng dạy",
+   "Giao tiếp"
+  ],
+  "dl": "2027-02-28",
+  "d": "Dạy tiếng Anh giao tiếp cho học sinh cấp 2 và cấp 3 vào buổi tối và cuối tuần.",
+  "b": "Giáo trình có sẵn, được đào tạo phương pháp"
+ },
+ {
+  "t": "Gia sư Toán – Lý",
+  "co": "Trung tâm Khai Trí",
+  "f": "Giáo dục",
+  "ty": "Bán thời gian",
+  "c": "Hà Nội",
+  "s": "120–180 nghìn/giờ",
+  "k": [
+   "Toán",
+   "Vật lý",
+   "Kiên nhẫn"
+  ],
+  "dl": "2027-05-31",
+  "d": "Dạy kèm học sinh THCS và THPT theo nhóm nhỏ, theo dõi tiến bộ từng em.",
+  "b": "Lịch dạy tự chọn, thưởng khi học sinh tiến bộ"
+ },
+ {
+  "t": "Kỹ sư xây dựng giám sát",
+  "co": "Xây dựng Hòa Phát Việt",
+  "f": "Xây dựng – Kiến trúc",
+  "ty": "Fresher",
+  "c": "Hải Phòng",
+  "s": "11–15 triệu",
+  "k": [
+   "AutoCAD",
+   "Đọc bản vẽ",
+   "An toàn lao động"
+  ],
+  "dl": "2026-12-20",
+  "d": "Giám sát thi công, nghiệm thu khối lượng và báo cáo tiến độ công trình.",
+  "b": "Phụ cấp công trường, thưởng hoàn thành tiến độ"
+ },
+ {
+  "t": "Kiến trúc sư thực tập",
+  "co": "Studio Kiến Việt",
+  "f": "Xây dựng – Kiến trúc",
+  "ty": "Thực tập",
+  "c": "TP. Hồ Chí Minh",
+  "s": "4–6 triệu",
+  "k": [
+   "AutoCAD",
+   "SketchUp",
+   "Revit"
+  ],
+  "dl": "2027-03-31",
+  "d": "Hỗ trợ lên bản vẽ, dựng mô hình 3D và chuẩn bị hồ sơ thiết kế.",
+  "b": "Cơ hội tham gia dự án thực tế"
+ },
+ {
+  "t": "Kỹ sư cơ khí vận hành máy",
+  "co": "Cơ khí Tân Thành",
+  "f": "Cơ khí – Điện – Điện tử",
+  "ty": "Fresher",
+  "c": "Hải Phòng",
+  "s": "11–14 triệu",
+  "k": [
+   "SolidWorks",
+   "Bảo trì máy",
+   "Đọc bản vẽ kỹ thuật"
+  ],
+  "dl": "2027-06-30",
+  "d": "Vận hành và bảo trì dây chuyền gia công, đề xuất cải tiến quy trình.",
+  "b": "Xe đưa đón, ăn ca miễn phí"
+ },
+ {
+  "t": "Lễ tân khách sạn",
+  "co": "Khách sạn Biển Xanh",
+  "f": "Du lịch – Nhà hàng – Khách sạn",
+  "ty": "Fresher",
+  "c": "Đà Nẵng",
+  "s": "8–11 triệu",
+  "k": [
+   "Tiếng Anh giao tiếp",
+   "Giao tiếp",
+   "Phần mềm đặt phòng"
+  ],
+  "dl": "2027-01-15",
+  "d": "Đón tiếp khách, làm thủ tục nhận và trả phòng, hỗ trợ thông tin du lịch.",
+  "b": "Ăn ca, phụ cấp ca đêm, tiền tip chung"
+ },
+ {
+  "t": "Nhân viên pha chế (barista)",
+  "co": "Cà phê Phố Cổ",
+  "f": "Du lịch – Nhà hàng – Khách sạn",
+  "ty": "Bán thời gian",
+  "c": "Hà Nội",
+  "s": "25–30 nghìn/giờ",
+  "k": [
+   "Pha chế",
+   "Làm việc nhóm"
+  ],
+  "dl": "2027-04-30",
+  "d": "Pha chế đồ uống theo công thức, giữ vệ sinh quầy và phục vụ khách.",
+  "b": "Được đào tạo pha chế, ca làm linh hoạt"
+ },
+ {
+  "t": "Nhân viên điều phối vận tải",
+  "co": "Giao Vận Nhanh",
+  "f": "Logistics",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "9–12 triệu",
+  "k": [
+   "Excel",
+   "Lập kế hoạch",
+   "Giao tiếp"
+  ],
+  "dl": "2027-07-31",
+  "d": "Điều phối xe và tài xế, theo dõi hành trình giao hàng, xử lý phát sinh.",
+  "b": "Phụ cấp điện thoại, thưởng hoàn thành chỉ tiêu"
+ },
+ {
+  "t": "Nhân viên quản lý kho",
+  "co": "Kho vận Đại Dương",
+  "f": "Logistics",
+  "ty": "Fresher",
+  "c": "Hải Phòng",
+  "s": "8–11 triệu",
+  "k": [
+   "Quản lý tồn kho",
+   "Excel",
+   "Cẩn thận"
+  ],
+  "dl": "2027-02-28",
+  "d": "Nhập xuất kho, kiểm kê định kỳ và lập báo cáo tồn.",
+  "b": "Bảo hiểm đầy đủ, thưởng cuối năm"
+ },
+ {
+  "t": "Giao dịch viên ngân hàng",
+  "co": "Ngân hàng Phương Nam",
+  "f": "Tài chính – Ngân hàng",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "9–13 triệu",
+  "k": [
+   "Giao tiếp",
+   "Tài chính cơ bản",
+   "Cẩn thận"
+  ],
+  "dl": "2027-05-31",
+  "d": "Thực hiện giao dịch tại quầy, tư vấn sản phẩm tiền gửi và thẻ cho khách hàng.",
+  "b": "Thưởng KPI, đào tạo nghiệp vụ ngân hàng"
+ },
+ {
+  "t": "Phiên dịch tiếng Nhật",
+  "co": "Công ty Sakura Việt Nam",
+  "f": "Ngôn ngữ",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "12–18 triệu",
+  "k": [
+   "Tiếng Nhật N3",
+   "Phiên dịch",
+   "Biên dịch"
+  ],
+  "dl": "2026-12-20",
+  "d": "Phiên dịch trong họp và dịch tài liệu kỹ thuật giữa đội ngũ Việt Nam và Nhật Bản.",
+  "b": "Thưởng tháng 13, hỗ trợ thi JLPT"
+ },
+ {
+  "t": "Lập trình viên Mobile (Flutter) Fresher",
+  "co": "Hoàng Long Tech",
+  "f": "Công nghệ",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "11–15 triệu",
+  "k": [
+   "Flutter",
+   "Dart",
+   "REST API"
+  ],
+  "dl": "2027-03-31",
+  "d": "Phát triển ứng dụng di động đa nền tảng cho khách hàng trong lĩnh vực bán lẻ.",
+  "b": "Review lương 6 tháng, MacBook làm việc, thưởng dự án"
+ },
+ {
+  "t": "Thực tập an toàn thông tin",
+  "co": "Bảo Minh Security",
+  "f": "Công nghệ",
+  "ty": "Thực tập",
+  "c": "Hà Nội",
+  "s": "4–6 triệu",
+  "k": [
+   "Mạng máy tính",
+   "Linux",
+   "Kiểm thử bảo mật"
+  ],
+  "dl": "2027-06-30",
+  "d": "Hỗ trợ rà soát lỗ hổng website và hệ thống nội bộ, viết báo cáo cho khách hàng.",
+  "b": "Mentor kèm cặp, hỗ trợ thi chứng chỉ bảo mật"
+ },
+ {
+  "t": "Chuyên viên SEO",
+  "co": "Hương Việt Foods",
+  "f": "Marketing",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "8–12 triệu",
+  "k": [
+   "SEO",
+   "Google Analytics",
+   "Content"
+  ],
+  "dl": "2027-01-15",
+  "d": "Tối ưu website và nội dung để tăng lượng truy cập tự nhiên cho các nhãn hàng thực phẩm.",
+  "b": "Thưởng KPI quý, đào tạo công cụ SEO"
+ },
+ {
+  "t": "Thực tập quản trị mạng xã hội",
+  "co": "Lam Sơn Media",
+  "f": "Marketing",
+  "ty": "Thực tập",
+  "c": "Đà Nẵng",
+  "s": "3–5 triệu",
+  "k": [
+   "Facebook Ads",
+   "Canva",
+   "Copywriting"
+  ],
+  "dl": "2027-04-30",
+  "d": "Lên lịch bài đăng, trả lời bình luận và báo cáo hiệu quả kênh mạng xã hội.",
+  "b": "Được học chạy quảng cáo thực tế, ưu tiên nhận việc chính thức"
+ },
+ {
+  "t": "Kế toán thuế Fresher",
+  "co": "An Phát Trading",
+  "f": "Kế toán",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "8–11 triệu",
+  "k": [
+   "Thuế",
+   "MISA",
+   "Excel"
+  ],
+  "dl": "2027-07-31",
+  "d": "Lập tờ khai thuế GTGT, TNDN và đối chiếu hóa đơn đầu vào, đầu ra hằng tháng.",
+  "b": "Hỗ trợ thi chứng chỉ kế toán, thưởng Tết"
+ },
+ {
+  "t": "Kế toán thanh toán bán thời gian",
+  "co": "Bảo Long Group",
+  "f": "Kế toán",
+  "ty": "Bán thời gian",
+  "c": "Hải Phòng",
+  "s": "25–35 nghìn/giờ",
+  "k": [
+   "Excel",
+   "Chứng từ",
+   "Thanh toán"
+  ],
+  "dl": "2027-02-28",
+  "d": "Kiểm tra chứng từ và theo dõi thanh toán nhà cung cấp, làm theo ca phù hợp lịch học.",
+  "b": "Chọn ca linh hoạt, hỗ trợ gửi xe"
+ },
+ {
+  "t": "Thiết kế UI/UX Fresher",
+  "co": "Sao Việt Studio",
+  "f": "Thiết kế",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "10–14 triệu",
+  "k": [
+   "Figma",
+   "UI/UX",
+   "Prototype"
+  ],
+  "dl": "2027-05-31",
+  "d": "Thiết kế giao diện ứng dụng và website, phối hợp trực tiếp với đội lập trình.",
+  "b": "Thưởng dự án, được tham gia hội thảo thiết kế"
+ },
+ {
+  "t": "Chuyên viên tín dụng Fresher",
+  "co": "Ngân hàng Phương Nam",
+  "f": "Tài chính – Ngân hàng",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "9–13 triệu",
+  "k": [
+   "Thẩm định",
+   "Excel",
+   "Giao tiếp"
+  ],
+  "dl": "2026-12-20",
+  "d": "Tư vấn sản phẩm vay và thu thập hồ sơ khách hàng cá nhân, doanh nghiệp nhỏ.",
+  "b": "Đào tạo nghiệp vụ 2 tháng, thưởng doanh số"
+ },
+ {
+  "t": "Thực tập phân tích tài chính",
+  "co": "Quỹ Đầu tư Thiên Long",
+  "f": "Tài chính – Ngân hàng",
+  "ty": "Thực tập",
+  "c": "Hà Nội",
+  "s": "4–6 triệu",
+  "k": [
+   "Excel",
+   "Báo cáo tài chính",
+   "Phân tích"
+  ],
+  "dl": "2027-03-31",
+  "d": "Thu thập số liệu doanh nghiệp, dựng mô hình định giá đơn giản cho chuyên viên phân tích.",
+  "b": "Mentor là chuyên viên nhiều năm kinh nghiệm"
+ },
+ {
+  "t": "Nhân viên kinh doanh B2B",
+  "co": "Đại Nam Distribution",
+  "f": "Kinh doanh – Thương mại",
+  "ty": "Fresher",
+  "c": "Đà Nẵng",
+  "s": "8–15 triệu",
+  "k": [
+   "Giao tiếp",
+   "Đàm phán",
+   "CRM"
+  ],
+  "dl": "2027-06-30",
+  "d": "Tìm kiếm và chăm sóc khách hàng doanh nghiệp, tư vấn báo giá và theo dõi đơn hàng.",
+  "b": "Hoa hồng hấp dẫn, xe đi công tác"
+ },
+ {
+  "t": "Nhân viên bán hàng online",
+  "co": "Siêu thị Minh Châu",
+  "f": "Kinh doanh – Thương mại",
+  "ty": "Bán thời gian",
+  "c": "Hà Nội",
+  "s": "22–28 nghìn/giờ",
+  "k": [
+   "Chốt đơn",
+   "Livestream",
+   "Giao tiếp"
+  ],
+  "dl": "2027-01-15",
+  "d": "Trả lời tin nhắn khách, chốt đơn và hỗ trợ livestream bán hàng trên sàn thương mại điện tử.",
+  "b": "Chọn ca linh hoạt, thưởng đơn hàng"
+ },
+ {
+  "t": "Chuyên viên tuyển dụng Fresher",
+  "co": "Bảo Long Group",
+  "f": "Nhân sự – Hành chính",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "8–11 triệu",
+  "k": [
+   "Tuyển dụng",
+   "Phỏng vấn",
+   "Excel"
+  ],
+  "dl": "2027-04-30",
+  "d": "Đăng tin, sàng lọc hồ sơ và sắp xếp phỏng vấn cho các vị trí của công ty.",
+  "b": "Đào tạo nghiệp vụ nhân sự, thưởng tuyển dụng thành công"
+ },
+ {
+  "t": "Thực tập hành chính văn phòng",
+  "co": "Xây dựng Hòa Phát Việt",
+  "f": "Nhân sự – Hành chính",
+  "ty": "Thực tập",
+  "c": "Hải Phòng",
+  "s": "3–4 triệu",
+  "k": [
+   "Word",
+   "Excel",
+   "Soạn thảo văn bản"
+  ],
+  "dl": "2027-07-31",
+  "d": "Soạn công văn, sắp xếp hồ sơ, hỗ trợ chấm công và mua sắm văn phòng phẩm.",
+  "b": "Môi trường thân thiện, hỗ trợ ăn trưa"
+ },
+ {
+  "t": "Trợ lý pháp chế Fresher",
+  "co": "Công ty Luật Thiên Bảo",
+  "f": "Luật",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "9–13 triệu",
+  "k": [
+   "Soạn thảo hợp đồng",
+   "Luật Doanh nghiệp",
+   "Tra cứu văn bản"
+  ],
+  "dl": "2027-02-28",
+  "d": "Rà soát hợp đồng, soạn thảo văn bản pháp lý và tra cứu quy định cho doanh nghiệp khách hàng.",
+  "b": "Luật sư hướng dẫn, hỗ trợ học chứng chỉ hành nghề"
+ },
+ {
+  "t": "Thực tập sinh luật",
+  "co": "Công ty Luật Thiên Bảo",
+  "f": "Luật",
+  "ty": "Thực tập",
+  "c": "TP. Hồ Chí Minh",
+  "s": "3–5 triệu",
+  "k": [
+   "Tra cứu văn bản",
+   "Soạn thảo",
+   "Tiếng Anh pháp lý"
+  ],
+  "dl": "2027-05-31",
+  "d": "Hỗ trợ nghiên cứu pháp lý, chuẩn bị hồ sơ vụ việc và dịch tài liệu cho luật sư.",
+  "b": "Được tham gia buổi làm việc với khách hàng"
+ },
+ {
+  "t": "Giáo viên mầm non",
+  "co": "Trường Mầm non Hoa Sen",
+  "f": "Giáo dục",
+  "ty": "Fresher",
+  "c": "Đà Nẵng",
+  "s": "8–11 triệu",
+  "k": [
+   "Sư phạm mầm non",
+   "Kỹ năng chăm sóc trẻ",
+   "Âm nhạc"
+  ],
+  "dl": "2026-12-20",
+  "d": "Chăm sóc, tổ chức hoạt động học tập và vui chơi cho trẻ từ 3 đến 5 tuổi.",
+  "b": "Bảo hiểm đầy đủ, nghỉ hè hưởng lương"
+ },
+ {
+  "t": "Trợ giảng tiếng Anh bán thời gian",
+  "co": "Trung tâm Ngoại ngữ Sao Mai",
+  "f": "Giáo dục",
+  "ty": "Bán thời gian",
+  "c": "Hải Phòng",
+  "s": "60–80 nghìn/giờ",
+  "k": [
+   "Tiếng Anh",
+   "Giao tiếp",
+   "Quản lý lớp"
+  ],
+  "dl": "2027-03-31",
+  "d": "Hỗ trợ giáo viên chính, chấm bài và nhắc lịch học cho học viên thiếu nhi.",
+  "b": "Lịch dạy buổi tối, được đào tạo phương pháp giảng dạy"
+ },
+ {
+  "t": "Điều dưỡng chăm sóc người cao tuổi",
+  "co": "Viện dưỡng lão An Khang",
+  "f": "Y tế – Dược",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "9–12 triệu",
+  "k": [
+   "Chăm sóc bệnh nhân",
+   "Sơ cứu",
+   "Kiên nhẫn"
+  ],
+  "dl": "2027-06-30",
+  "d": "Chăm sóc sinh hoạt, theo dõi sức khỏe và hỗ trợ phục hồi chức năng cho người cao tuổi.",
+  "b": "Phụ cấp ca đêm, ăn ở tại viện nếu cần"
+ },
+ {
+  "t": "Kỹ thuật viên xét nghiệm",
+  "co": "Phòng khám Đa khoa Tâm Đức",
+  "f": "Y tế – Dược",
+  "ty": "Fresher",
+  "c": "Đà Nẵng",
+  "s": "9–13 triệu",
+  "k": [
+   "Xét nghiệm",
+   "Vận hành máy",
+   "Chứng chỉ hành nghề"
+  ],
+  "dl": "2027-01-15",
+  "d": "Thực hiện xét nghiệm máu, nước tiểu và nhập kết quả vào hệ thống phòng khám.",
+  "b": "Đào tạo chuyên môn, khám sức khỏe định kỳ"
+ },
+ {
+  "t": "Hướng dẫn viên du lịch nội địa",
+  "co": "Du lịch Hải Âu",
+  "f": "Du lịch – Nhà hàng – Khách sạn",
+  "ty": "Fresher",
+  "c": "Đà Nẵng",
+  "s": "8–14 triệu",
+  "k": [
+   "Giao tiếp",
+   "Thuyết minh",
+   "Tiếng Anh"
+  ],
+  "dl": "2027-04-30",
+  "d": "Dẫn đoàn khách tham quan miền Trung, thuyết minh điểm đến và xử lý phát sinh trên tour.",
+  "b": "Thưởng tour, được đi khảo sát điểm đến"
+ },
+ {
+  "t": "Nhân viên phục vụ nhà hàng bán thời gian",
+  "co": "Nhà hàng Hương Biển",
+  "f": "Du lịch – Nhà hàng – Khách sạn",
+  "ty": "Bán thời gian",
+  "c": "Hải Phòng",
+  "s": "25–30 nghìn/giờ",
+  "k": [
+   "Giao tiếp",
+   "Phục vụ",
+   "Làm việc nhóm"
+  ],
+  "dl": "2027-07-31",
+  "d": "Đón khách, ghi món và phục vụ bàn theo ca tối và cuối tuần.",
+  "b": "Tiền tip chia đều, bao cơm ca"
+ },
+ {
+  "t": "Phiên dịch tiếng Hàn",
+  "co": "Công ty Hanbit Việt Nam",
+  "f": "Ngôn ngữ",
+  "ty": "Fresher",
+  "c": "Hải Phòng",
+  "s": "12–17 triệu",
+  "k": [
+   "Tiếng Hàn TOPIK 4",
+   "Phiên dịch",
+   "Biên dịch"
+  ],
+  "dl": "2027-02-28",
+  "d": "Phiên dịch tại xưởng sản xuất và dịch tài liệu giữa quản lý Hàn Quốc với công nhân.",
+  "b": "Thưởng tháng 13, hỗ trợ thi TOPIK"
+ },
+ {
+  "t": "Biên dịch viên tiếng Anh thực tập",
+  "co": "Lam Sơn Media",
+  "f": "Ngôn ngữ",
+  "ty": "Thực tập",
+  "c": "Hà Nội",
+  "s": "3–5 triệu",
+  "k": [
+   "Tiếng Anh",
+   "Biên dịch",
+   "Hiệu đính"
+  ],
+  "dl": "2027-05-31",
+  "d": "Dịch và hiệu đính nội dung truyền thông, phụ đề video và bài viết giới thiệu sản phẩm.",
+  "b": "Mentor biên tập, có thể làm việc từ xa 2 ngày mỗi tuần"
+ },
+ {
+  "t": "Kỹ sư điện công trình",
+  "co": "Điện Việt Phát",
+  "f": "Cơ khí – Điện – Điện tử",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "10–14 triệu",
+  "k": [
+   "AutoCAD",
+   "Hệ thống điện",
+   "Đọc bản vẽ"
+  ],
+  "dl": "2026-12-20",
+  "d": "Thiết kế, triển khai và giám sát hệ thống điện cho tòa nhà thương mại.",
+  "b": "Phụ cấp công trình, thưởng dự án"
+ },
+ {
+  "t": "Thực tập tự động hóa PLC",
+  "co": "Cơ khí Tân Thành",
+  "f": "Cơ khí – Điện – Điện tử",
+  "ty": "Thực tập",
+  "c": "Hải Phòng",
+  "s": "4–6 triệu",
+  "k": [
+   "PLC",
+   "Điện công nghiệp",
+   "Đọc bản vẽ"
+  ],
+  "dl": "2027-03-31",
+  "d": "Hỗ trợ lập trình PLC và bảo trì tủ điều khiển trong nhà máy.",
+  "b": "Kỹ sư kèm cặp, ưu tiên nhận việc chính thức"
+ },
+ {
+  "t": "Kỹ sư dự toán xây dựng",
+  "co": "Xây dựng Hòa Phát Việt",
+  "f": "Xây dựng – Kiến trúc",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "9–13 triệu",
+  "k": [
+   "Dự toán",
+   "AutoCAD",
+   "Excel"
+  ],
+  "dl": "2027-06-30",
+  "d": "Bóc tách khối lượng, lập dự toán và theo dõi thanh quyết toán công trình.",
+  "b": "Phụ cấp công trình, thưởng hoàn thành dự án"
+ },
+ {
+  "t": "Nhân viên giao nhận xuất nhập khẩu",
+  "co": "Giao Vận Nhanh",
+  "f": "Logistics",
+  "ty": "Fresher",
+  "c": "TP. Hồ Chí Minh",
+  "s": "9–13 triệu",
+  "k": [
+   "Chứng từ xuất nhập khẩu",
+   "Incoterms",
+   "Tiếng Anh"
+  ],
+  "dl": "2027-01-15",
+  "d": "Chuẩn bị chứng từ, làm việc với hãng tàu và hải quan để thông quan hàng hóa.",
+  "b": "Đào tạo nghiệp vụ, thưởng lô hàng"
+ },
+ {
+  "t": "Phóng viên báo điện tử thực tập",
+  "co": "Báo điện tử Việt Mới",
+  "f": "Truyền thông – Báo chí",
+  "ty": "Thực tập",
+  "c": "Hà Nội",
+  "s": "3–5 triệu",
+  "k": [
+   "Viết tin",
+   "Phỏng vấn",
+   "Chụp ảnh"
+  ],
+  "dl": "2027-04-30",
+  "d": "Viết tin bài ngắn, đi sự kiện và hỗ trợ biên tập viên chuẩn bị nội dung.",
+  "b": "Có nhuận bút theo bài, được ký bài dưới tên mình"
+ },
+ {
+  "t": "Kỹ thuật viên nông nghiệp công nghệ cao",
+  "co": "Nông nghiệp Xanh Việt",
+  "f": "Nông nghiệp – Môi trường",
+  "ty": "Fresher",
+  "c": "Hải Phòng",
+  "s": "8–11 triệu",
+  "k": [
+   "Trồng trọt",
+   "Hệ thống tưới tự động",
+   "Quản lý dịch hại"
+  ],
+  "dl": "2027-07-31",
+  "d": "Theo dõi sinh trưởng cây trồng, vận hành nhà màng và ghi chép nhật ký sản xuất.",
+  "b": "Hỗ trợ nhà ở, thưởng năng suất"
+ },
+ {
+  "t": "Chuyên viên tư vấn tâm lý học đường",
+  "co": "Trung tâm Tâm lý Nắng Mai",
+  "f": "Tâm lý – Xã hội",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "8–12 triệu",
+  "k": [
+   "Tham vấn",
+   "Lắng nghe",
+   "Đánh giá tâm lý"
+  ],
+  "dl": "2027-02-28",
+  "d": "Tham vấn học sinh, phối hợp với phụ huynh và nhà trường để hỗ trợ sức khỏe tinh thần.",
+  "b": "Giám sát chuyên môn định kỳ, đào tạo kỹ năng tham vấn"
+ },
+ {
+  "t": "Kỹ sư Nông nghiệp công nghệ cao",
+  "co": "Mê Kông Agritech",
+  "f": "Nông nghiệp – Môi trường",
+  "ty": "Fresher",
+  "c": "Cần Thơ",
+  "s": "8–12 triệu",
+  "k": [
+   "Trồng trọt",
+   "Nhà màng",
+   "Báo cáo"
+  ],
+  "dl": "2027-02-28",
+  "d": "Theo dõi hệ thống tưới tự động và nhà màng, ghi chép số liệu sinh trưởng, đề xuất cải tiến quy trình.",
+  "b": "Phụ cấp đi lại, đào tạo kỹ thuật canh tác"
+ },
+ {
+  "t": "Thực tập sinh Quan trắc môi trường",
+  "co": "Xanh Việt Eco",
+  "f": "Nông nghiệp – Môi trường",
+  "ty": "Thực tập",
+  "c": "Hà Nội",
+  "s": "3–5 triệu",
+  "k": [
+   "Lấy mẫu",
+   "Excel",
+   "An toàn lao động"
+  ],
+  "dl": "2027-07-31",
+  "d": "Hỗ trợ lấy mẫu nước, không khí và lập báo cáo kết quả quan trắc cho khách hàng.",
+  "b": "Có mentor, hỗ trợ ăn trưa, xác nhận thực tập"
+ },
+ {
+  "t": "Chuyên viên Công tác xã hội Fresher",
+  "co": "Trung tâm Hỗ trợ Cộng đồng An Tâm",
+  "f": "Tâm lý – Xã hội",
+  "ty": "Fresher",
+  "c": "Hà Nội",
+  "s": "8–11 triệu",
+  "k": [
+   "Công tác xã hội",
+   "Giao tiếp",
+   "Lập kế hoạch"
+  ],
+  "dl": "2027-04-30",
+  "d": "Tổ chức hoạt động hỗ trợ nhóm yếu thế, quản lý hồ sơ thân chủ và phối hợp với các tổ chức địa phương.",
+  "b": "Bảo hiểm đầy đủ, được tập huấn nghiệp vụ"
+ },
+ {
+  "t": "Cộng tác viên Tư vấn tâm lý trực tuyến",
+  "co": "Lắng Nghe Online",
+  "f": "Tâm lý – Xã hội",
+  "ty": "Cộng tác viên",
+  "c": "Toàn quốc",
+  "s": "80–120 nghìn/giờ",
+  "k": [
+   "Lắng nghe",
+   "Tư vấn",
+   "Bảo mật thông tin"
+  ],
+  "dl": "2027-01-15",
+  "d": "Hỗ trợ tư vấn ban đầu cho sinh viên qua chat và video, dưới sự giám sát của chuyên viên.",
+  "b": "Làm việc linh hoạt, được giám sát chuyên môn",
+  "r": true
+ },
+ {
+  "t": "Nhân viên Hỗ trợ kỹ thuật IT",
+  "co": "Tây Đô Solutions",
+  "f": "Công nghệ",
+  "ty": "Toàn thời gian",
+  "c": "Cần Thơ",
+  "s": "8–12 triệu",
+  "k": [
+   "Windows",
+   "Mạng máy tính",
+   "Giao tiếp"
+  ],
+  "dl": "2027-06-30",
+  "d": "Hỗ trợ người dùng nội bộ, cài đặt và bảo trì máy tính, xử lý sự cố mạng văn phòng.",
+  "b": "Thưởng quý, học chứng chỉ mạng được hỗ trợ"
+ },
+ {
+  "t": "Cộng tác viên Content TikTok",
+  "co": "Hạt Dẻ Media",
+  "f": "Marketing",
+  "ty": "Cộng tác viên",
+  "c": "Toàn quốc",
+  "s": "3–5 triệu",
+  "k": [
+   "Viết kịch bản",
+   "CapCut",
+   "Xu hướng mạng xã hội"
+  ],
+  "dl": "2027-03-31",
+  "d": "Lên ý tưởng và viết kịch bản video ngắn, phối hợp với đội dựng để đăng đúng lịch.",
+  "b": "Làm từ xa, thưởng theo hiệu quả video",
+  "r": true
+ },
+ {
+  "t": "Nhà thiết kế Đồ họa",
+  "co": "Biển Xanh Creative",
+  "f": "Thiết kế",
+  "ty": "Toàn thời gian",
+  "c": "Đà Nẵng",
+  "s": "9–13 triệu",
+  "k": [
+   "Photoshop",
+   "Illustrator",
+   "Nhận diện thương hiệu"
+  ],
+  "dl": "2026-12-20",
+  "d": "Thiết kế ấn phẩm truyền thông, bộ nhận diện và banner cho các khách hàng ngành du lịch.",
+  "b": "Review lương 6 tháng, laptop công ty"
+ },
+ {
+  "t": "Giáo viên Tiếng Anh Tiểu học",
+  "co": "Trường Quốc tế Hậu Giang",
+  "f": "Giáo dục",
+  "ty": "Toàn thời gian",
+  "c": "Cần Thơ",
+  "s": "9–13 triệu",
+  "k": [
+   "Tiếng Anh",
+   "Giảng dạy",
+   "Quản lý lớp"
+  ],
+  "dl": "2027-05-31",
+  "d": "Giảng dạy tiếng Anh cho học sinh tiểu học theo giáo trình có sẵn, tham gia hoạt động ngoại khóa.",
+  "b": "Hỗ trợ chứng chỉ sư phạm, nghỉ hè hưởng lương"
+ },
+ {
+  "t": "Chuyên viên Pháp chế Doanh nghiệp",
+  "co": "Luật Nam Việt",
+  "f": "Luật",
+  "ty": "Toàn thời gian",
+  "c": "TP. Hồ Chí Minh",
+  "s": "10–14 triệu",
+  "k": [
+   "Soạn thảo hợp đồng",
+   "Tuân thủ pháp lý",
+   "Tiếng Anh"
+  ],
+  "dl": "2027-02-28",
+  "d": "Rà soát hợp đồng thương mại, tư vấn tuân thủ quy định cho doanh nghiệp khách hàng.",
+  "b": "Lộ trình lên luật sư điều hành, thưởng dự án"
+ }
+]
