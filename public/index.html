@@ -96,8 +96,6 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #fab .btn{background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:999px;min-width:44px;min-height:44px}
 #splash{position:fixed;inset:0;z-index:60;overflow:auto;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));color:#dff4ff;background:radial-gradient(1200px 620px at 18% 0%,#12365f 0%,#07162b 55%,#040c19 100%)}
 #splash::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(80,190,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(80,190,255,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
-#splash::after{content:"";position:fixed;left:0;right:0;top:-140px;height:120px;pointer-events:none;background:linear-gradient(transparent,rgba(80,200,255,.10),transparent);animation:spScan 6s linear infinite}
-@keyframes spScan{to{transform:translateY(calc(100vh + 280px))}}
 @keyframes spIn{from{opacity:0;transform:translateX(-10px)}}
 @keyframes spGlow{50%{box-shadow:0 0 34px rgba(80,200,255,.85),inset 0 0 18px rgba(120,210,255,.5)}}
 #splash.out{opacity:0;transition:opacity .35s;pointer-events:none}
@@ -125,7 +123,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .sp-go:hover{background:linear-gradient(180deg,rgba(60,150,220,.7),rgba(15,70,125,.85))}
 .sp-go:focus-visible{outline:3px solid #ffd27a;outline-offset:4px}
 .sp-go span{margin-left:8px}
-@media (prefers-reduced-motion:reduce){#splash::after,.sp-go,.sp-init li{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.sp-go,.sp-init li{animation:none!important}}
 /* ===== Trang quản trị ===== */
 :root{--warn:#9A6200}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--warn:#F2B65E}}
@@ -191,16 +189,16 @@ input[type=checkbox].tgl:checked{background:var(--brand)}input[type=checkbox].tg
 .pvr{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;color:var(--ink)}
 .pvr input{width:auto;margin:0}
 /* Đếm ngược Tết 2027 và tuyết rơi */
-.tet{text-align:center;border:1px solid var(--accent);border-radius:14px;background:var(--surface);padding:14px 12px;margin-bottom:16px}
-.tet-h{font-weight:600;margin-bottom:8px}
-.tet-n{display:flex;justify-content:center;gap:8px}
-.tet-n span{min-width:64px;font-size:calc(12px*var(--fs,1));color:var(--muted)}
-.tet-n b{display:block;font-size:calc(28px*var(--fs,1));color:var(--bad);font-variant-numeric:tabular-nums}
-#splash .tet{background:rgba(8,30,56,.7);border-color:rgba(80,190,255,.35);margin:12px 0}
-#splash .tet-n span{color:#a9cbe0}
-#splash .tet-n b{color:#ffd27a}
+#dock{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:71;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tet{text-align:center;color:#fff3d6;border:1px solid rgba(255,210,122,.75);border-radius:16px;padding:10px;background:radial-gradient(120% 90% at 50% 0%,rgba(255,190,80,.28),transparent 60%),linear-gradient(145deg,#c21f2e,#8e0f24 55%,#5c0a1c);box-shadow:0 10px 28px rgba(90,6,24,.45),inset 0 0 0 3px rgba(255,210,122,.14)}
+.tet-h{font-size:calc(13px*var(--fs,1));font-weight:600;color:#ffe2a0;margin-bottom:7px}
+.tet-n{display:flex;justify-content:center;gap:5px}
+.tet-n span{min-width:44px;padding:4px 2px 3px;border-radius:10px;background:rgba(40,0,10,.35);border:1px solid rgba(255,210,122,.28);font-size:calc(10px*var(--fs,1));color:#ffd9c2}
+.tet-n b{display:block;line-height:1.25;font-size:calc(20px*var(--fs,1));color:#ffd66b;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px rgba(255,190,60,.45)}
+.wrap,#splash .sp-in{padding-bottom:150px}
+#toast{z-index:72}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
-#snowBtn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:71;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#snowBtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 #snowBtn[aria-pressed="false"]{opacity:.55}
 </style>
 </head>
@@ -213,10 +211,6 @@ input[type=checkbox].tgl:checked{background:var(--brand)}input[type=checkbox].tg
       <div class="sp-panel sp-clock"><b id="spT"></b><span id="spD"></span></div>
     </div>
     <div class="sp-panel sp-banner">Đồng hành cùng sinh viên tìm công việc phù hợp</div>
-<div class="tet" role="timer" aria-label="Đếm ngược đến Tết Đinh Mùi 2027">
-  <div class="tet-h">🌸 Đếm ngược đến Tết Đinh Mùi 2027</div>
-  <div class="tet-n"><span><b data-tet="d">--</b>Ngày</span><span><b data-tet="h">--</b>Giờ</span><span><b data-tet="m">--</b>Phút</span><span><b data-tet="s">--</b>Giây</span></div>
-</div>
     <div class="sp-mid">
       <div class="sp-panel sp-stats" id="spS"></div>
       <div class="sp-panel sp-init"><h2>Khởi tạo hệ thống</h2><ul>
@@ -236,10 +230,6 @@ input[type=checkbox].tgl:checked{background:var(--brand)}input[type=checkbox].tg
     <div class="acts" style="align-items:center"><span class="co" id="who"></span><button class="btn ghost" id="switch" hidden>Đăng xuất</button></div>
   </header>
 
-<div class="tet" role="timer" aria-label="Đếm ngược đến Tết Đinh Mùi 2027">
-  <div class="tet-h">🌸 Đếm ngược đến Tết Đinh Mùi 2027</div>
-  <div class="tet-n"><span><b data-tet="d">--</b>Ngày</span><span><b data-tet="h">--</b>Giờ</span><span><b data-tet="m">--</b>Phút</span><span><b data-tet="s">--</b>Giây</span></div>
-</div>
   <section id="gate">
     <h2 style="margin-top:0">Chào mừng đến với ứng dụng</h2>
     <p class="lead">Đăng nhập hoặc tạo tài khoản để lưu hồ sơ, tin tuyển dụng và đơn ứng tuyển của bạn.</p>
@@ -1152,7 +1142,13 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 })();
 </script>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div id="dock">
 <button id="snowBtn" type="button" aria-label="Bật hoặc tắt tuyết rơi" title="Bật/tắt tuyết rơi">❄️</button>
+<div class="tet" role="timer" aria-label="Đếm ngược đến Tết Đinh Mùi 2027">
+  <div class="tet-h">🌸 Tết Đinh Mùi 2027 🧧</div>
+  <div class="tet-n"><span><b data-tet="d">--</b>Ngày</span><span><b data-tet="h">--</b>Giờ</span><span><b data-tet="m">--</b>Phút</span><span><b data-tet="s">--</b>Giây</span></div>
+</div>
+</div>
 <script>
 (function(){
 // Mùng 1 Tết Đinh Mùi: 0 giờ ngày 06/02/2027, giờ Việt Nam
