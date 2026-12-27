@@ -307,6 +307,8 @@ body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px
           <button data-role="G" aria-pressed="false">Giảng viên</button>
         </div></div>
       <label class="full"><span id="lN">Họ và tên</span><input id="uN" autocomplete="name"></label>
+      <label class="stu">Mã sinh viên<input id="uM" maxlength="20" placeholder="Ví dụ: 2023600123"></label>
+      <label class="stu">Trường đang học<input id="uS" list="uniList" maxlength="120" autocomplete="off" placeholder="Chọn hoặc nhập tên trường"></label>
       <label class="full">Email<input id="uE" type="email" autocomplete="email"></label>
       <label>Mật khẩu (ít nhất 6 ký tự)<input id="uP" type="password" autocomplete="new-password"></label>
       <label>Nhập lại mật khẩu<input id="uP2" type="password" autocomplete="new-password"></label>
@@ -367,7 +369,8 @@ body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px
       <div class="card form">
         <div class="full" style="display:flex;gap:12px;align-items:center"><img id="pav" class="av" style="width:64px;height:64px" alt="Ảnh"><div><input type="file" id="pavF" accept="image/*"><button class="btn ghost" id="pavX" type="button" style="margin-top:6px">Xóa ảnh</button></div></div>
         <label class="full">Họ và tên<input id="pn" autocomplete="name" placeholder="Ví dụ: Lê Thu Hà"></label>
-        <label>Trường<input id="ps" placeholder="Ví dụ: ĐH Bách Khoa"></label>
+        <label>Mã sinh viên<input id="pmsv" maxlength="20"></label>
+        <label>Trường<input id="ps" list="uniList" autocomplete="off" placeholder="Chọn hoặc nhập tên trường"></label>
         <label>Ngành học<input id="pm" placeholder="Ví dụ: Công nghệ thông tin"></label>
         <label class="full">Kỹ năng (cách nhau bằng dấu phẩy)<input id="pk" placeholder="HTML, CSS, Excel"></label>
         <div class="full" id="pks"></div>
@@ -478,6 +481,7 @@ body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px
 <dialog id="dm"><div id="dmB"></div></dialog>
 <dialog id="dj"><div id="djB"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<datalist id="uniList"><option value="Đại học Công nghiệp Hà Nội"><option value="Đại học Bách khoa Hà Nội"><option value="Đại học Kinh tế Quốc dân"><option value="Đại học Phenikaa"><option value="Trường Đại học Khoa học Tự nhiên - ĐHQGHN"><option value="Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN"><option value="Trường Đại học Công nghệ - ĐHQGHN"><option value="Trường Đại học Kinh tế - ĐHQGHN"><option value="Trường Đại học Ngoại ngữ - ĐHQGHN"><option value="Trường Đại học Giáo dục - ĐHQGHN"><option value="Trường Đại học Y Dược - ĐHQGHN"><option value="Trường Đại học Luật - ĐHQGHN"><option value="Trường Đại học Việt - Nhật - ĐHQGHN"><option value="Trường Quốc tế - ĐHQGHN"><option value="Trường Quản trị và Kinh doanh - ĐHQGHN"><option value="Trường Khoa học liên ngành và Nghệ thuật - ĐHQGHN"><option value="Trường Đại học CMC"><option value="Trường Đại học Công đoàn"><option value="Trường Đại học Công nghệ Đông Á"><option value="Trường Đại học Công nghệ Giao thông vận tải"><option value="Trường Đại học Công nghệ và Quản lý Hữu Nghị"><option value="Trường Đại học Công nghiệp và Thương mại Hà Nội"><option value="Trường Đại học Công nghiệp Việt - Hung"><option value="Trường Đại học Dược Hà Nội"><option value="Trường Đại học Đại Nam"><option value="Trường Đại học Đông Đô"><option value="Trường Đại học Điện lực"><option value="Trường Đại học FPT"><option value="Trường Đại học Giao thông Vận tải"><option value="Trường Đại học Hà Nội"><option value="Trường Đại học Hòa Bình"><option value="Trường Đại học Khoa học và Công nghệ Hà Nội"><option value="Trường Đại học Kiểm sát Hà Nội"><option value="Trường Đại học Kiến trúc Hà Nội"><option value="Trường Đại học Kinh doanh và Công nghệ Hà Nội"><option value="Trường Đại học Kinh tế - Kỹ thuật Công nghiệp"><option value="Trường Đại học Lao động - Xã hội"><option value="Trường Đại học Lâm nghiệp"><option value="Trường Đại học Luật Hà Nội"><option value="Trường Đại học Mỏ - Địa chất"><option value="Trường Đại học Mở Hà Nội"><option value="Trường Đại học Mỹ thuật Công nghiệp"><option value="Trường Đại học Mỹ thuật Việt Nam"><option value="Trường Đại học Ngoại thương"><option value="Trường Đại học Nguyễn Trãi"><option value="Trường Đại học Phòng cháy chữa cháy"><option value="Trường Đại học Phương Đông"><option value="Trường Đại học Quốc tế Bắc Hà"><option value="Trường Đại học Quốc tế RMIT Việt Nam"><option value="Trường Đại học Sân khấu - Điện ảnh Hà Nội"><option value="Trường Đại học Sư phạm Hà Nội"><option value="Trường Đại học Sư phạm Nghệ thuật Trung ương"><option value="Trường Đại học Sư phạm Thể dục Thể thao Hà Nội"><option value="Trường Đại học Tài chính - Ngân hàng Hà Nội"><option value="Trường Đại học Tài nguyên và Môi trường Hà Nội"><option value="Trường Đại học Thành Đô"><option value="Trường Đại học Thăng Long"><option value="Trường Đại học Thủ đô Hà Nội"><option value="Trường Đại học Thủy lợi"><option value="Trường Đại học Thương mại"><option value="Trường Đại học Văn hóa Hà Nội"><option value="Trường Đại học Văn hóa - Nghệ thuật Quân đội"><option value="Trường Đại học VinUni"><option value="Trường Đại học Xây dựng Hà Nội"><option value="Trường Đại học Y Hà Nội"><option value="Trường Đại học Y tế Công cộng"><option value="Trường Sĩ quan Lục quân 1 (Đại học Trần Quốc Tuấn)"><option value="Học viện Âm nhạc Quốc gia Việt Nam"><option value="Học viện An ninh Nhân dân"><option value="Học viện Báo chí và Tuyên truyền"><option value="Học viện Biên phòng"><option value="Học viện Cảnh sát Nhân dân"><option value="Học viện Chính sách và Phát triển"><option value="Học viện Chính trị"><option value="Học viện Chính trị Công an Nhân dân"><option value="Học viện Chính trị Quốc gia Hồ Chí Minh"><option value="Học viện Công nghệ Bưu chính Viễn thông"><option value="Học viện Dân tộc"><option value="Học viện Hành chính và Quản trị công"><option value="Học viện Hậu cần"><option value="Học viện Khoa học Quân sự"><option value="Học viện Khoa học và Công nghệ"><option value="Học viện Kỹ thuật Mật mã"><option value="Học viện Kỹ thuật Quân sự"><option value="Học viện Múa Việt Nam"><option value="Học viện Ngân hàng"><option value="Học viện Ngoại giao"><option value="Học viện Nông nghiệp Việt Nam"><option value="Học viện Phật giáo Việt Nam tại Hà Nội"><option value="Học viện Phòng không - Không quân"><option value="Học viện Phụ nữ Việt Nam"><option value="Học viện Quản lý Giáo dục"><option value="Học viện Quân y"><option value="Học viện Quốc phòng"><option value="Học viện Quốc tế"><option value="Học viện Tài chính"><option value="Học viện Thanh thiếu niên Việt Nam"><option value="Học viện Tòa án"><option value="Học viện Tư pháp"><option value="Học viện Y - Dược học cổ truyền Việt Nam"></datalist>
 
 <script>
 var FIELDS=['Công nghệ','Marketing','Kế toán','Thiết kế','Tài chính – Ngân hàng','Kinh doanh – Thương mại','Nhân sự – Hành chính','Luật','Giáo dục','Y tế – Dược','Du lịch – Nhà hàng – Khách sạn','Ngôn ngữ','Cơ khí – Điện – Điện tử','Xây dựng – Kiến trúc','Logistics','Truyền thông – Báo chí','Nông nghiệp – Môi trường','Tâm lý – Xã hội'];
@@ -1015,7 +1019,7 @@ $('bf').addEventListener('change',renderMine);
 ['q','f','t','fc','so'].forEach(function(id){$(id).addEventListener('input',renderJobs)});
 var amode='in',arole='S';
 function cur(){return S.users.filter(function(u){return u.id===S.uid})[0]}
-function fill(){$('pn').value=S.sp.name;$('ps').value=S.sp.school;$('pm').value=S.sp.major;$('pk').value=S.sp.skills;$('pl').value=S.sp.pl||'';$('cn').value=S.co;var cp=(cur()&&cur().cp)||{};$('cz').value=cp.z||'';$('cw').value=cp.w||'';$('ca').value=cp.a||'';$('ci').value=cp.i||'';renderAvs();renderSkSug();renderCv()}
+function fill(){$('pn').value=S.sp.name;$('pmsv').value=S.sp.msv||'';$('ps').value=S.sp.school;$('pm').value=S.sp.major;$('pk').value=S.sp.skills;$('pl').value=S.sp.pl||'';$('cn').value=S.co;var cp=(cur()&&cur().cp)||{};$('cz').value=cp.z||'';$('cw').value=cp.w||'';$('ca').value=cp.a||'';$('ci').value=cp.i||'';renderAvs();renderSkSug();renderCv()}
 function login(u){
  S.uid=u.id;S.saved=u.saved||[];
  if(u.role==='S')S.sp=u.profile||{name:u.name,school:'',major:'',skills:''};
@@ -1026,7 +1030,7 @@ function hh(n){return Array.prototype.map.call(n,function(x){return ('0'+x.toStr
 function rnd(){var a=new Uint8Array(8);crypto.getRandomValues(a);return hh(a)}
 function hx(p,salt){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p)).then(function(b){return hh(new Uint8Array(b))})}
 function setAuth(m){amode=m;$('fIn').hidden=m!=='in';$('fUp').hidden=m!=='up';Array.prototype.forEach.call($('nA').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-auth')===m)});$('eIn').textContent='';$('eUp').textContent=''}
-function setArole(r){arole=r;Array.prototype.forEach.call($('nR').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-role')===r)});$('lN').textContent=r==='S'||r==='G'?'Họ và tên':r==='A'?'Tên hiển thị':'Tên công ty'}
+function setArole(r){arole=r;document.querySelectorAll('#fUp .stu').forEach(function(x){x.hidden=r!=='S'});Array.prototype.forEach.call($('nR').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-role')===r)});$('lN').textContent=r==='S'||r==='G'?'Họ và tên':r==='A'?'Tên hiển thị':'Tên công ty'}
 document.querySelectorAll('[data-auth]').forEach(function(b){b.onclick=function(){setAuth(b.getAttribute('data-auth'))}});
 document.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){setArole(b.getAttribute('data-role'))}});
 $('aIn').onclick=function(){
@@ -1038,12 +1042,15 @@ $('aIn').onclick=function(){
 $('aUp').onclick=function(){
  var e=$('eUp'),nm=$('uN').value.trim(),em=$('uE').value.trim().toLowerCase(),pw=$('uP').value;
  if(!nm){e.textContent='Hãy nhập '+(arole==='B'?'tên công ty':'họ và tên');return}
+ var msv=$('uM').value.trim(),school=$('uS').value.trim();
+ if(arole==='S'&&!/^[A-Za-z0-9.\-]{4,20}$/.test(msv)){e.textContent='Mã sinh viên gồm 4 đến 20 chữ hoặc số';return}
+ if(arole==='S'&&!school){e.textContent='Hãy chọn hoặc nhập tên trường đang học';return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){e.textContent='Email chưa hợp lệ';return}
  if(pw.length<(arole==='G'?8:6)){e.textContent='Mật khẩu cần ít nhất '+(arole==='G'?8:6)+' ký tự';return}
  if(pw!==$('uP2').value){e.textContent='Hai mật khẩu chưa giống nhau';return}
- api('/api/register','POST',{role:arole,name:nm,email:em,password:pw}).then(function(x){
+ api('/api/register','POST',{role:arole,name:nm,email:em,password:pw,msv:msv,school:school}).then(function(x){
   if(!x.ok){e.textContent=x.error||'Không tạo được tài khoản';return}
-  e.textContent='';['uN','uE','uP','uP2'].forEach(function(i){$(i).value=''});
+  e.textContent='';['uN','uM','uS','uE','uP','uP2'].forEach(function(i){$(i).value=''});
   if(x.pending){setAuth('in');$('eIn').textContent='Đã gửi đăng ký giảng viên. Bạn đăng nhập được sau khi quản trị viên duyệt.';return}
   login(applyState(x.state));startPoll();toast('Đã tạo tài khoản')});
 };
@@ -1053,7 +1060,7 @@ document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function()
 $('saveP').onclick=function(){
   var n=$('pn').value.trim();
   if(!n){toast('Hãy nhập họ và tên');$('pn').focus();return}
-  S.sp=Object.assign({},S.sp,{name:n,school:$('ps').value.trim(),major:$('pm').value.trim(),skills:sk($('pk').value).join(', '),pl:lk($('pl').value)});
+  S.sp=Object.assign({},S.sp,{msv:$('pmsv').value.trim(),name:n,school:$('ps').value.trim(),major:$('pm').value.trim(),skills:sk($('pk').value).join(', '),pl:lk($('pl').value)});
   save();renderAll();toast('Đã lưu hồ sơ');
 };
 $('saveC').onclick=function(){
@@ -1300,7 +1307,7 @@ function evAvg(e){return (e.k+e.a+e.t)/3}
 function evText(e){return 'Chuyên môn '+e.k+'/5 · Thái độ '+e.a+'/5 · Làm việc nhóm '+e.t+'/5'+(e.n?' — '+esc(e.n):'')}
 window.aTt=function(){api('/api/admin/interns?page='+ADM.page+'&q='+encodeURIComponent(ADM.q)).then(function(r){if(!r.ok){$('aBody').innerHTML='<p class="note">'+esc(r.error||'Không tải được')+'</p>';return}
   $('aBody').innerHTML='<div class="card"><div class="row"><h3 style="margin:0">Theo dõi thực tập ('+r.total+')</h3><a class="btn ghost sm" href="/api/admin/export/interns">Xuất Excel</a></div><form id="ttF" class="find" style="margin-top:10px"><input id="ttQ" type="search" placeholder="Tìm theo sinh viên, trường, ngành, công ty" value="'+esc(ADM.q)+'"><button class="btn">Tìm</button></form>'+
-    (r.items.length?r.items.map(function(x){return '<div class="app"><strong>'+esc(x.name)+'</strong><div class="co">'+esc([x.school,x.major].filter(Boolean).join(' · '))+'</div><div>'+esc(x.job)+' · '+esc(x.company)+'</div><div class="co">'+(x.ev?evText(x.ev):'Doanh nghiệp chưa đánh giá')+'</div></div>'}).join(''):'<div class="empty">Chưa có sinh viên nào được nhận.</div>')+
+    (r.items.length?r.items.map(function(x){return '<div class="app"><strong>'+esc(x.name)+'</strong><div class="co">'+esc([x.msv&&'MSV '+x.msv,x.school,x.major].filter(Boolean).join(' · '))+'</div><div>'+esc(x.job)+' · '+esc(x.company)+'</div><div class="co">'+(x.ev?evText(x.ev):'Doanh nghiệp chưa đánh giá')+'</div></div>'}).join(''):'<div class="empty">Chưa có sinh viên nào được nhận.</div>')+
     (r.pages>1?'<div class="acts"><button type="button" class="btn ghost sm" id="ttP">← Trước</button><span class="co">Trang '+r.page+'/'+r.pages+'</span><button type="button" class="btn ghost sm" id="ttN">Sau →</button></div>':'')+'</div>';
   $('ttF').onsubmit=function(e){e.preventDefault();ADM.q=$('ttQ').value;ADM.page=1;aTt()};
   if(r.pages>1){$('ttP').onclick=function(){if(r.page>1){ADM.page--;aTt()}};$('ttN').onclick=function(){if(r.page<r.pages){ADM.page++;aTt()}}}})};
