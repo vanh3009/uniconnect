@@ -205,6 +205,51 @@ input[type=checkbox].tgl:checked{background:var(--brand)}input[type=checkbox].tg
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 #snowBtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 #snowBtn[aria-pressed="false"]{opacity:.55}
+/* Giao diện JobUp */
+body{--brand:#1263d6;--brand-ink:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body{--brand:#62a8ff;--brand-ink:#06162e}}
+:root[data-theme="dark"] body{--brand:#62a8ff;--brand-ink:#06162e}
+.logo{display:block;width:170px;height:auto;overflow:visible}
+.lg-a,.lg-af{fill:#0d2b6b}.lg-b,.lg-bf{fill:#1673e6}.lg-s{stroke:#1673e6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lg-head .lg-a,:root:not([data-theme="light"]) .lg-head .lg-af{fill:#e8eef3}}
+:root[data-theme="dark"] .lg-head .lg-a,:root[data-theme="dark"] .lg-head .lg-af{fill:#e8eef3}
+.lg-side .lg-a,.lg-side .lg-af{fill:#fff}.lg-side .lg-b,.lg-side .lg-bf{fill:#5cc0ff}.lg-side .lg-s{stroke:#5cc0ff}
+body.r-S .wrap,body.r-B .wrap{max-width:1180px;margin:0;margin-left:232px;padding-left:24px;padding-right:24px}
+body.r-S .brand,body.r-B .brand{display:none}
+body.r-S header,body.r-B header{justify-content:flex-end}
+body.r-S::after,body.r-B::after{opacity:.3}
+.side{position:fixed;left:0;top:0;bottom:0;width:232px;z-index:6;overflow-y:auto;padding:18px 12px 180px;background:linear-gradient(180deg,#0d3278,#081d4a);box-shadow:2px 0 14px rgba(8,29,74,.25)}
+.side .logo{width:150px;margin:0 auto 20px}
+.side .seg{display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:0;margin:0}
+.side .seg button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:#c3d4f5;padding:10px 12px;border-radius:10px}
+.side .seg button:hover{background:rgba(255,255,255,.08);color:#fff}
+.side .seg button[aria-pressed="true"]{background:linear-gradient(90deg,#1673e6,#2a8cf5);color:#fff}
+.side .seg button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.find{display:flex;gap:8px;margin-bottom:14px}.find input{flex:1;margin:0}
+.dash{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.dash>.card{margin:0;grid-column:span 12;box-shadow:0 4px 16px rgba(13,43,107,.07);border-radius:14px}
+.dash>.c4{grid-column:span 4}.dash>.c5{grid-column:span 5}.dash>.c7{grid-column:span 7}.dash>.c8{grid-column:span 8}
+.dash h3{margin:0 0 10px}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.go{font:inherit;font-size:calc(13px*var(--fs,1));font-weight:600;color:var(--brand);background:none;border:0;padding:0;cursor:pointer}
+.ring{width:108px;height:108px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font-size:calc(24px*var(--fs,1));color:var(--brand)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.tile .btn{margin-top:auto}
+.ini{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(135deg,#1673e6,#0d2b6b);flex:none;object-fit:cover}
+.hkpi{display:flex;gap:14px;flex-wrap:wrap}.hkpi div{flex:1;min-width:110px}.hkpi b{display:block;font-size:calc(30px*var(--fs,1));color:var(--brand);line-height:1.2}
+.line{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.line>span:nth-child(2){flex:1;min-width:0}
+@media (max-width:1100px){.dash>.c4,.dash>.c5,.dash>.c7,.dash>.c8{grid-column:span 12}}
+@media (max-width:900px){
+body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px}
+.side{position:static;width:auto;padding:12px;border-radius:14px;margin-bottom:14px}
+.side .logo{width:120px;margin:0 0 10px}
+.side .seg{flex-direction:row;overflow-x:auto}
+.side .seg button{width:auto;white-space:nowrap}
+}
+.side .seg button{font-size:calc(14px*var(--fs,1));gap:8px;padding:10px}
+@media (max-width:640px){#dock .tet{padding:5px;border-radius:12px}#dock .tet-h{display:none}#dock .tet-n{gap:3px}#dock .tet-n span{min-width:32px;font-size:9px}#dock .tet-n b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -231,7 +276,10 @@ input[type=checkbox].tgl:checked{background:var(--brand)}input[type=checkbox].tg
 <div class="wrap">
   <div id="ann" class="card" role="status" hidden style="border-color:var(--brand);margin-bottom:12px"></div>
   <header>
-    <h1 class="brand">JobUp <small>Đồng hành cùng sinh viên và doanh nghiệp</small></h1>
+    <h1 class="brand"><svg class="logo lg-head" viewBox="0 0 200 76" role="img" aria-label="JobUp">
+<text x="6" y="60" font-size="54" font-weight="700" textLength="172" lengthAdjust="spacingAndGlyphs"><tspan class="lg-a">Job</tspan><tspan class="lg-b">Up</tspan></text>
+<path class="lg-af" d="M-1 15L27 3L55 15L27 26Z"/><path class="lg-af" d="M13 22V29Q27 35 41 29V22L27 27Z"/><path d="M49 17V31" stroke="#f2a541" stroke-width="3" stroke-linecap="round"/>
+<path class="lg-s" d="M100 68Q160 80 190 45" fill="none" stroke-width="4.5" stroke-linecap="round"/><path class="lg-bf" d="M197 35L196 52L183 45Z"/></svg><small>Kết nối hôm nay – Kiến tạo tương lai</small></h1>
     <div class="acts" style="align-items:center"><span class="co" id="who"></span><button class="btn ghost" id="switch" hidden>Đăng xuất</button></div>
   </header>
 
@@ -263,15 +311,25 @@ input[type=checkbox].tgl:checked{background:var(--brand)}input[type=checkbox].tg
   </section>
 
   <section id="vS" hidden>
-    <div class="seg" id="nS" role="group" aria-label="Chức năng sinh viên">
-      <button data-tab="S0" aria-pressed="true">Việc làm</button>
-      <button data-tab="S1" aria-pressed="false">Đã lưu</button>
-      <button data-tab="S2" aria-pressed="false">Đơn của tôi</button>
-      <button data-tab="S3" aria-pressed="false">Hồ sơ</button><button data-tab="S4" aria-pressed="false">Thông báo<span id="bgS"></span></button><button data-tab="S5" aria-pressed="false" hidden>Gói và thanh toán</button>
+    <nav class="side"><svg class="logo lg-side" viewBox="0 0 200 76" role="img" aria-label="JobUp">
+<text x="6" y="60" font-size="54" font-weight="700" textLength="172" lengthAdjust="spacingAndGlyphs"><tspan class="lg-a">Job</tspan><tspan class="lg-b">Up</tspan></text>
+<path class="lg-af" d="M-1 15L27 3L55 15L27 26Z"/><path class="lg-af" d="M13 22V29Q27 35 41 29V22L27 27Z"/><path d="M49 17V31" stroke="#f2a541" stroke-width="3" stroke-linecap="round"/>
+<path class="lg-s" d="M100 68Q160 80 190 45" fill="none" stroke-width="4.5" stroke-linecap="round"/><path class="lg-bf" d="M197 35L196 52L183 45Z"/></svg><div class="seg" id="nS" role="group" aria-label="Chức năng sinh viên">
+      <button data-tab="S6" aria-pressed="true">Trang chủ</button>
+      <button data-tab="S0" aria-pressed="false">Việc làm phù hợp</button>
+      <button data-tab="S3" aria-pressed="false">Hồ sơ của tôi</button>
+      <button data-tab="S2" aria-pressed="false">Đơn ứng tuyển</button>
+      <button data-tab="S1" aria-pressed="false">Tin đã lưu</button>
+      <button data-tab="S4" aria-pressed="false">Thông báo<span id="bgS"></span></button>
+      <button data-tab="S5" aria-pressed="false" hidden>Gói và thanh toán</button>
+    </div></nav>
+    <div class="pane" data-p="S6" hidden>
+      <form class="find" id="findS" role="search"><input type="search" id="findSq" placeholder="Tìm kiếm việc làm, thực tập..." aria-label="Tìm kiếm việc làm"><button class="btn">Tìm kiếm</button></form>
+      <div id="homeS"></div>
     </div>
     <div class="pane" data-p="S4" hidden><div id="noteS"></div></div>
     <div class="pane" data-p="S5" hidden><div id="billS"></div></div>
-    <div class="pane" data-p="S0">
+    <div class="pane" data-p="S0" hidden>
       <div id="rec"></div>
       <div class="bar">
         <input id="q" type="search" placeholder="Tìm theo vị trí hoặc kỹ năng" aria-label="Tìm việc">
@@ -308,15 +366,23 @@ input[type=checkbox].tgl:checked{background:var(--brand)}input[type=checkbox].tg
   </section>
 
   <section id="vB" hidden>
-    <div class="seg" id="nB" role="group" aria-label="Chức năng doanh nghiệp">
-      <button data-tab="B0" aria-pressed="true">Ứng viên</button>
-      <button data-tab="B1" aria-pressed="false">Đăng tin</button>
-      <button data-tab="B2" aria-pressed="false">Hồ sơ công ty</button><button data-tab="B3" aria-pressed="false">Thông báo<span id="bgB"></span></button><button data-tab="B4" aria-pressed="false">Thống kê</button><button data-tab="B5" aria-pressed="false" hidden>Gói và thanh toán</button>
-    </div>
+    <nav class="side"><svg class="logo lg-side" viewBox="0 0 200 76" role="img" aria-label="JobUp">
+<text x="6" y="60" font-size="54" font-weight="700" textLength="172" lengthAdjust="spacingAndGlyphs"><tspan class="lg-a">Job</tspan><tspan class="lg-b">Up</tspan></text>
+<path class="lg-af" d="M-1 15L27 3L55 15L27 26Z"/><path class="lg-af" d="M13 22V29Q27 35 41 29V22L27 27Z"/><path d="M49 17V31" stroke="#f2a541" stroke-width="3" stroke-linecap="round"/>
+<path class="lg-s" d="M100 68Q160 80 190 45" fill="none" stroke-width="4.5" stroke-linecap="round"/><path class="lg-bf" d="M197 35L196 52L183 45Z"/></svg><div class="seg" id="nB" role="group" aria-label="Chức năng doanh nghiệp">
+      <button data-tab="B6" aria-pressed="true">Trang chủ</button>
+      <button data-tab="B0" aria-pressed="false">Tin và ứng viên</button>
+      <button data-tab="B1" aria-pressed="false">Đăng tin tuyển dụng</button>
+      <button data-tab="B4" aria-pressed="false">Báo cáo và thống kê</button>
+      <button data-tab="B2" aria-pressed="false">Tài khoản doanh nghiệp</button>
+      <button data-tab="B3" aria-pressed="false">Thông báo<span id="bgB"></span></button>
+      <button data-tab="B5" aria-pressed="false" hidden>Gói và thanh toán</button>
+    </div></nav>
+    <div class="pane" data-p="B6" hidden><div id="homeB"></div></div>
     <div class="pane" data-p="B4" hidden><div id="bStats"></div></div>
     <div class="pane" data-p="B5" hidden><div id="billB"></div></div>
     <div class="pane" data-p="B3" hidden><div id="noteB"></div></div>
-    <div class="pane" data-p="B0">
+    <div class="pane" data-p="B0" hidden>
       <div id="cmpBar"></div>
       <div class="stats" id="stats"></div>
       <h2>Tin của bạn và ứng viên</h2>
@@ -913,7 +979,7 @@ function showTab(id){curTab=id;if(id==='B4')setTimeout(loadBizStats,0);if(id==='
 function setRole(r){
   S.role=r;save();document.body.className='r-'+(r||'gate');$('who').textContent=cur()?cur().email:'';
   $('gate').hidden=!!r;$('vS').hidden=r!=='S';$('vB').hidden=r!=='B';$('vA').hidden=r!=='A';$('switch').hidden=!r;
-  if(r&&r!=='A')showTab(r+'0');if(r==='A')renderAdmin();if(r){setTimeout(openShared,0);setTimeout(maybeGuide,400)}
+  if(r&&r!=='A')showTab(r+'6');if(r==='A')renderAdmin();if(r){setTimeout(openShared,0);setTimeout(maybeGuide,400)}
 }
 
 $('f').innerHTML=opts(FIELDS,'Mọi lĩnh vực');$('t').innerHTML=opts(TYPES,'Mọi hình thức');
@@ -1144,6 +1210,48 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   else if(g('data-pro')==='feed'){load(function(){var u=P.feed?location.origin+P.feed:'';show('<h3>Xuất sang Google Sheets</h3><p class="co">Liên kết riêng chứa danh sách ứng viên của công ty bạn. Trong Google Sheets, dán vào một ô: <code>=IMPORTDATA("liên kết")</code>. Dữ liệu tự cập nhật theo chu kỳ của Google (khoảng mỗi giờ). Ai có liên kết đều xem được, nên đừng chia sẻ công khai.</p>'+(u?'<input readonly style="width:100%" value="'+esc(u)+'" onclick="this.select()">':'')+'<div class="acts"><button class="btn" id="fdGo">'+(u?'Tạo liên kết mới (vô hiệu liên kết cũ)':'Tạo liên kết')+'</button></div>')})}
   else if(t.id==='fdGo'){api('/api/biz/pro/feed','POST',{}).then(function(r){if(r.ok){P.feed=r.feed;$('dpro').close();toast('Đã tạo liên kết, mở lại để sao chép')}else err(r)})}
 });
+})();
+</script>
+<script>
+/* Trang chủ của sinh viên và doanh nghiệp */
+(function(){
+var IC={6:'M3 11L12 3l9 8M5 10v10h5v-6h4v6h5V10',S0:'M4 8h16v12H4zM9 8V5h6v3M4 13h16',S3:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6',S2:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',S1:'M7 3h10v18l-5-4-5 4z',S4:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4',B0:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c1-4 3.5-5.5 7-5.5s6 1.5 7 5.5M17 11a3 3 0 000-6M18 15c2 .5 3.500 2 4 5',B1:'M12 5v14M5 12h14',B4:'M4 20V10M10 20V4M16 20v-7M22 20H2',B2:'M5 21V4h10v17M15 9h5v12M8 8h4M8 12h4M8 16h4M3 21h19',B3:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4',5:'M3 6h18v12H3zM3 10h18'};
+document.querySelectorAll('.side [data-tab]').forEach(function(b){var t=b.getAttribute('data-tab'),d=IC[t]||IC[t.charAt(1)];if(d)b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>')});
+
+function ini(n,uid){var u=uid&&S.users.filter(function(x){return x.id===uid})[0];return u&&u.av?'<img class="ini" alt="" src="'+esc(u.av)+'">':'<span class="ini">'+esc(String(n||'?').trim().charAt(0).toUpperCase())+'</span>'}
+function head(t,tab,label){return '<div class="dhead"><h3>'+t+'</h3>'+(tab?'<button type="button" class="go" data-go="'+tab+'">'+(label||'Xem tất cả')+' →</button>':'')+'</div>'}
+function notes(tab){var m=(S.notes||[]).filter(function(n){return n.uid===S.uid}).slice().sort(function(a,b){return new Date(b.ts)-new Date(a.ts)}).slice(0,3);
+  return head('Thông báo mới',tab)+(m.length?m.map(function(n){return '<div class="line"><span>'+(n.read?'•':'🔵')+'</span><span>'+esc(n.msg)+'</span><span class="co">'+fmtDT(n.ts)+'</span></div>'}).join(''):'<p class="co">Chưa có thông báo nào.</p>')}
+function card(c,h){return '<div class="card '+c+'">'+h+'</div>'}
+
+function homeS(){
+  var u=cur()||{},p=S.sp||{},todo=[['họ tên',p.name],['trường',p.school],['ngành học',p.major],['kỹ năng',p.skills],['ảnh đại diện',u.av],['CV hoặc portfolio',u.cv||p.pl]];
+  var miss=todo.filter(function(x){return !String(x[1]||'').trim()}).map(function(x){return x[0]}),done=Math.round((todo.length-miss.length)/todo.length*100);
+  var jobs=S.jobs.filter(function(j){return !isClosed(j)&&!j.draft&&!j.pending&&repCount(j)<hideN()}).sort(function(a,b){return pct(b)-pct(a)||b.id-a.id}).slice(0,3);
+  var apps=S.apps.filter(function(a){return a.uid===S.uid&&jobOf(a.jobId)}).sort(function(a,b){return b.id-a.id}).slice(0,2);
+  return '<div class="dash">'+
+    card('c4','<h3>Hoàn thiện hồ sơ</h3><div class="ring" style="--p:'+done+'"><b>'+done+'%</b></div><p class="co">'+(miss.length?'Còn thiếu: '+esc(miss.join(', ')):'Hồ sơ của bạn đã đầy đủ.')+'</p><button type="button" class="btn" data-go="S3">Cập nhật ngay</button>')+
+    card('c8',head('Việc làm phù hợp với bạn','S0')+(jobs.length?'<div class="tiles">'+jobs.map(function(j){var m=pct(j);return '<div class="tile">'+ini(coOf(j),j.uid)+'<span class="co">'+esc(coOf(j))+'</span><button type="button" class="lnk" data-view="'+j.id+'">'+esc(j.t)+'</button><span class="co">📍 '+esc(j.c)+' · '+esc(j.s)+'</span><span class="tag" style="margin:0;color:var(--brand);border-color:var(--brand)">'+esc(j.ty)+'</span>'+(m>=0?'<span class="match">Kỹ năng khớp '+m+'%</span>':'')+'</div>'}).join('')+'</div>':'<p class="co">Chưa có tin tuyển dụng nào.</p>'))+
+    card('',head('Trạng thái ứng tuyển','S2')+(apps.length?apps.map(function(a){var j=jobOf(a.jobId);return '<div><b>'+esc(j.t)+'</b> <span class="co">· '+esc(coOf(j))+'</span>'+track(a.st)+'</div>'}).join(''):'<p class="co">Bạn chưa ứng tuyển vị trí nào.</p>'))+
+    card('c5',head('Hồ sơ cá nhân','S3','Chỉnh sửa')+'<div class="line">'+ini(p.name,S.uid)+'<span><b>'+esc(p.name||'Chưa có tên')+'</b><br><span class="co">'+esc([p.school,p.major].filter(Boolean).join(' · ')||'Chưa cập nhật trường, ngành')+'</span></span></div>'+(sk(p.skills).length?chips(sk(p.skills)):'')+(u.cv?'<p><a href="/api/cv/'+esc(u.id)+'" target="_blank" rel="noopener">Xem CV của tôi</a></p>':''))+
+    card('c7',notes('S4'))+'</div>';
+}
+function homeB(){
+  var u=cur()||{},cp=u.cp||{},co=myCo(),mj=S.jobs.filter(function(j){return j.uid===co}),all=S.apps.filter(function(a){var j=jobOf(a.jobId);return j&&j.uid===co&&!a.lk});
+  var top=all.slice().sort(function(a,b){return mp(b,jobOf(b.jobId))-mp(a,jobOf(a.jobId))}).slice(0,3);
+  var max=Math.max(all.length,1);
+  return '<div class="dash">'+
+    card('c5','<h3>Thông tin doanh nghiệp</h3><div class="line">'+ini(S.co,co)+'<span><b>'+esc(S.co)+'</b><br><span class="co">'+esc([cp.z,cp.a].filter(Boolean).join(' · ')||'Chưa cập nhật quy mô, địa chỉ')+'</span>'+(vfd(S.co)?'<br><span class="match">✓ Doanh nghiệp đã xác minh</span>':'')+'</span></div>'+(isMember()?'':'<button type="button" class="go" data-go="B2">Chỉnh sửa →</button>'))+
+    card('c7',head('Quản lý tin tuyển dụng','B0')+'<div class="hkpi"><div><b>'+mj.filter(jobLive).length+'</b><span class="co">Tin đang đăng</span></div><div><b>'+all.length+'</b><span class="co">Ứng viên</span></div><div><b>'+all.filter(function(a){return a.st===0}).length+'</b><span class="co">Chờ xem hồ sơ</span></div></div><button type="button" class="btn" data-go="B1" style="margin-top:12px">+ Đăng tin mới</button>')+
+    card('',head('Ứng viên nổi bật','B0')+(top.length?'<div class="tiles">'+top.map(function(a){var j=jobOf(a.jobId);return '<div class="tile">'+ini(a.name,a.uid)+'<b>'+esc(a.name)+'</b><span class="co">'+esc([a.major,a.school].filter(Boolean).join(' · ')||'Chưa cập nhật')+'</span><span class="co">Ứng tuyển: '+esc(j.t)+'</span><span class="match">Phù hợp '+mp(a,j)+'%</span><button type="button" class="btn ghost sm" data-go="B0">Xem hồ sơ</button></div>'}).join('')+'</div>':'<p class="co">Chưa có ứng viên nào. Hãy đăng tin để bắt đầu nhận hồ sơ.</p>'))+
+    card('c5',head('Tiến độ tuyển dụng','B4','Thống kê')+STEPS.concat(['Chưa phù hợp']).map(function(l,i){var n=all.filter(function(a){return a.st===(i<STEPS.length?i:-1)}).length;return '<div style="margin:8px 0"><div class="row"><span>'+esc(l)+'</span><b>'+n+'</b></div><div style="height:7px;border-radius:4px;background:var(--line)"><div style="height:7px;border-radius:4px;background:var(--brand);width:'+Math.round(n/max*100)+'%"></div></div></div>'}).join(''))+
+    card('c7',notes('B3'))+'</div>';
+}
+function home(){if(S.role==='S')$('homeS').innerHTML=homeS();else if(S.role==='B')$('homeB').innerHTML=homeB()}
+var base=renderAll;renderAll=function(){base();home()};
+['homeS','homeB'].forEach(function(id){$(id).addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(g){showTab(g.getAttribute('data-go'));scrollTo(0,0);return}listClick(e)})});
+$('findS').onsubmit=function(e){e.preventDefault();$('q').value=$('findSq').value;showTab('S0')};
+if(S.role)renderAll();
 })();
 </script>
 <canvas id="snow" aria-hidden="true"></canvas>
