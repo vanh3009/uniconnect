@@ -7,9 +7,9 @@ const DEF={regStudent:true,regBusiness:true,approveJobs:false,requireVerified:fa
 const PAY=require('./payments');
 const STEPS=['Đã nộp','Đang xem','Phỏng vấn','Nhận việc'],STEPS5=STEPS.concat(['Chưa phù hợp']);
 const MAINT='Hệ thống đang bảo trì, vui lòng quay lại sau.';
-const COLS=['users','jobs','apps','notes','revs','reps','tests','audit','views','cfg','orders','gchat'];
+const COLS=['users','jobs','apps','notes','revs','reps','tests','audit','views','cfg','orders','gchat','diary'];
 var D=fresh(),pool=null,last={},timer=null,SECRET=E_.SESSION_SECRET||'',REV=null;
-function fresh(){return{users:[],jobs:[],apps:[],notes:[],revs:[],reps:[],tests:[],audit:[],views:[],cfg:{},orders:[],gchat:[]}}
+function fresh(){return{users:[],jobs:[],apps:[],notes:[],revs:[],reps:[],tests:[],audit:[],views:[],cfg:{},orders:[],gchat:[],diary:[]}}
 function E(s,m){return{status:s,msg:m}}
 function str(v,n){return typeof v==='string'?v.trim().slice(0,n):''}
 function today(){return new Date().toISOString().slice(0,10)}
@@ -40,7 +40,7 @@ async function dbConnect(){
   var lastErr=null;
   for(var mi=0;mi<modes.length;mi++){
     var pl=mysql.createPool(Object.assign({},o,modes[mi][1]));
-    try{await pl.query('CREATE TABLE IF NOT EXISTS nhom4_data(name VARCHAR(40) NOT NULL PRIMARY KEY,data LONGTEXT NOT NULL,updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) DEFAULT CHARSET=utf8mb4');if(SL)await pl.query("INSERT IGNORE INTO nhom4_data(name,data) VALUES('rev','0')");pool=pl;console.log('MySQL: dùng cách',modes[mi][0]);break}
+    try{await pl.query('CREATE TABLE IF NOT EXISTS nhom4_data(name VARCHAR(40) NOT NULL PRIMARY KEY,data LONGTEXT NOT NULL,updated TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) DEFAULT CHARSET=utf8mb4');await pl.query('CREATE TABLE IF NOT EXISTS nhom4_cv(uid VARCHAR(40) NOT NULL PRIMARY KEY,data MEDIUMBLOB NOT NULL)');if(SL)await pl.query("INSERT IGNORE INTO nhom4_data(name,data) VALUES('rev','0')");pool=pl;console.log('MySQL: dùng cách',modes[mi][0]);break}
     catch(e){lastErr=e;try{await pl.end()}catch(x){}
       var retry=/caching_sha2_password|public key|RSA|ssl|tls|secure connection|handshake/i.test(String(e.message))&&mi<modes.length-1;
       console.error('MySQL: cách',modes[mi][0],'không được:',e.message);if(!retry)throw e}}
@@ -62,7 +62,7 @@ async function createUser(o){var id='u_'+hex(6),u={id:id,email:o.email,role:o.ro
   if(o.role==='S')u.profile={name:o.name,school:'',major:'',skills:''};if(o.owner)u.owner=o.owner;D.users.push(u);return id}
 function deleteJob(id){D.views=D.views.filter(function(x){return x.jid!==id});['apps','reps','tests'].forEach(function(t){D[t]=D[t].filter(function(x){return(x.jobId||x.jid)!==id})});D.jobs=D.jobs.filter(function(j){return j.id!==id})}
 function deleteUser(t){D.users.filter(function(u){return u.owner===t.id}).forEach(deleteUser);D.views=D.views.filter(function(x){return x.uid!==t.id});
-  D.jobs.filter(function(j){return j.uid===t.id}).forEach(function(j){deleteJob(j.id)});['apps','reps','tests','revs','notes','gchat'].forEach(function(k){D[k]=D[k].filter(function(x){return x.uid!==t.id})});D.gchat=D.gchat.filter(function(x){return x.g!==t.id});D.users=D.users.filter(function(u){return u.id!==t.id})}
+  D.jobs.filter(function(j){return j.uid===t.id}).forEach(function(j){deleteJob(j.id)});if(t.cv)cvTrash.push(t.id);['apps','reps','tests','revs','notes','gchat','diary'].forEach(function(k){D[k]=D[k].filter(function(x){return x.uid!==t.id})});D.gchat=D.gchat.filter(function(x){return x.g!==t.id});D.users=D.users.filter(function(u){return u.id!==t.id})}
 function hasAdmin(){return D.users.some(function(u){return u.role==='A'&&!u.gv})}
 function seedJobs(){if(D.jobs.length)return;SEED.forEach(function(j,n){var o=Object.assign({},j);o.id=n+1;o.rm=false;D.jobs.push(o)});D.cfg.seedN=SEED.length}
 /* Bổ sung tin mẫu mới vào database cũ: chỉ thêm các tin chưa từng nạp (seedN), không đụng tới tin đã có hay tin quản trị đã xóa */
@@ -91,7 +91,7 @@ function notifyJob(oid,msg){if(!oid)return;notify(oid,msg);teamIds(oid).forEach(
 function finalizeTests(){var now=Date.now();D.tests.forEach(function(t){if(t.done)return;var j=getJob(t.jid),lim=j&&j.test&&j.test.min?(j.test.min*60+30)*1000:7200000;if(!j||now>t.startedAt+lim)Object.assign(t,{done:true,score:0,pct:0,ok:false,at:now})})}
 /* trạng thái gửi cho giao diện */
 function repCounts(){var m={};D.reps.forEach(function(r){m[r.jid]=(m[r.jid]||0)+1});return m}
-function pubCfg(){var c=cfg();return{announce:c.announce,maintenance:c.maintenance,repHide:c.repHide,emailOn:false,billing:!!c.billingOn}}
+function pubCfg(){var c=cfg();return{announce:c.announce,maintenance:c.maintenance,repHide:c.repHide,emailOn:mailOn(),billing:!!c.billingOn}}
 function publicStats(){var rc=repCounts(),c=cfg();return{jobs:D.jobs.filter(function(j){return isOpen(j)&&(rc[j.id]||0)<c.repHide}).length,
   businesses:D.users.filter(function(u){return u.role==='B'&&!u.owner}).length,students:D.users.filter(function(u){return u.role==='S'}).length,announce:c.announce,maintenance:c.maintenance,regStudent:c.regStudent,regBusiness:c.regBusiness}}
 function notesOf(id){return D.notes.filter(function(n){return n.uid===id}).sort(function(a,b){return b.ts-a.ts}).slice(0,200)}
@@ -101,7 +101,7 @@ function stateFor(me){
   var strip=function(j){return j.test?Object.assign({},j,{test:Object.assign({},j.test,{qs:j.test.qs.map(function(x){return{q:x.q,o:x.o}})})}):j};
   var jobs=B?D.jobs.filter(function(j){return j.uid===coId(me)}):D.jobs.filter(function(j){return!j.rm&&!j.pending&&!j.draft&&(repN[j.id]||0)<cfg().repHide}).map(strip);
   var my={};D.jobs.forEach(function(j){if(j.uid===coId(me))my[j.id]=1});
-  var apps=B?D.apps.filter(function(a){return my[a.jobId]}).map(function(a){var x=Object.assign({},a);x.lk=false;if(a.st===3){var su=getUser(a.uid),mt=su&&mentorOf(su);x.msv=(su&&su.profile&&su.profile.msv)||'';x.gvhd=mt?mt.name:''}return x}):D.apps.filter(function(a){return a.uid===me.id}).map(function(a){var c=Object.assign({},a);delete c.lb;delete c.nn;delete c.lk;delete c.ai;delete c.sc;return c});
+  var apps=B?D.apps.filter(function(a){return my[a.jobId]}).map(function(a){var x=Object.assign({},a);x.lk=false;if(a.st===3){var su=getUser(a.uid),mt=su&&mentorOf(su);x.msv=(su&&su.profile&&su.profile.msv)||'';x.gvhd=mt?mt.name:''}return x}):D.apps.filter(function(a){return a.uid===me.id}).map(function(a){var c=Object.assign({},a);delete c.lb;delete c.nn;delete c.lk;delete c.ai;delete c.sc;if(c.st===3){var mt=mentorOf(me);c.gvhd=mt?mt.name:''}return c});
   var applicants={};apps.forEach(function(a){applicants[a.uid]=1});
   var pub=function(u){return{id:u.id,role:u.role,name:u.name,av:u.av||'',vf:!!u.vf,cp:u.cp||{},cv:!!u.cv,owner:u.owner}};
   var users=D.users.filter(function(u){return u.id===me.id||(u.role==='B'&&!u.owner)||(B&&(u.owner===coId(me)||applicants[u.id]))}).map(function(u){
@@ -225,7 +225,7 @@ function internReport(u,b){if(u.role!=='B')throw E(403,'Chỉ dành cho doanh ng
   a.reports=(a.reports||[]).concat([{type:b.type,text:TH[b.type],note:n,at:Date.now()}]).slice(-20);
   var msg=(b.type==='duoi'||b.type==='nghi'?'KHẨN: ':'')+a.name+' tại '+coName(j)+' ('+j.t+'): '+TH[b.type]+(n?'. '+n:'');
   notify(mt.id,msg);notify(a.uid,'Doanh nghiệp đã gửi tình hình thực tập tới giáo viên hướng dẫn: '+TH[b.type]);log(u.id,'bao_tinh_hinh',a.name,TH[b.type]);return{status:200,body:{ok:true,reports:a.reports}}}
-function internRow(a,su){var mt=su&&mentorOf(su),rp=a&&(a.reports||[]).slice(-1)[0];var j=a?getJob(a.jobId)||{}:{},p=(su&&su.profile)||{};return{batch:mt?batchName(mt,su.batch):'',report:rp?rp.text+(rp.note?': '+rp.note:''):'',urgent:!!rp&&(rp.type==='duoi'||rp.type==='nghi'),phone:p.phone||'',msv:p.msv||'',name:a?a.name:p.name||su.name,school:a?a.school:p.school||'',major:a?a.major:p.major||'',job:j.t||'',company:j.id?coName(j):'',status:a?STEPS5[a.st<0?4:a.st]:'Chưa ứng tuyển',ev:(a&&a.ev)||null}}
+function internRow(a,su){var mt=su&&mentorOf(su),rp=a&&(a.reports||[]).slice(-1)[0];var j=a?getJob(a.jobId)||{}:{},p=(su&&su.profile)||{};var sc=su?D.diary.filter(function(d){return d.uid===su.id&&d.score!=null}):[];return{gvhd:mt?mt.name:'',diary:sc.length?Math.round(avg(sc.map(function(d){return d.score}))*10)/10+'/10 ('+sc.length+' tuần)':'',batch:mt?batchName(mt,su.batch):'',report:rp?rp.text+(rp.note?': '+rp.note:''):'',urgent:!!rp&&(rp.type==='duoi'||rp.type==='nghi'),phone:p.phone||'',msv:p.msv||'',name:a?a.name:p.name||su.name,school:a?a.school:p.school||'',major:a?a.major:p.major||'',job:j.t||'',company:j.id?coName(j):'',status:a?STEPS5[a.st<0?4:a.st]:'Chưa ứng tuyển',ev:(a&&a.ev)||null}}
 /* quản trị: mọi sinh viên đã được nhận; giảng viên: toàn bộ tiến độ của sinh viên trong nhóm mình */
 function interns(me){if(!me.gv)return D.apps.filter(function(a){return a.st===3}).map(function(a){return internRow(a,getUser(a.uid))});
   var out=[];members(me).forEach(function(su){var L=D.apps.filter(function(a){return a.uid===su.id});if(!L.length)out.push(internRow(null,su));else L.forEach(function(a){out.push(internRow(a,su))})});return out}
@@ -235,18 +235,23 @@ function sameSchool(a,b){return!!normSchool(a)&&normSchool(a)===normSchool(b)}
 function giveCode(g){if(g.code||!g.school)return;var c;do{c='GV'+hex(3).toUpperCase()}while(D.users.some(function(x){return x.code===c}));g.code=c}
 function mentorByCode(code,school){var c=str(code,20).toUpperCase(),g=D.users.find(function(x){return x.gv&&x.code===c&&!x.lock});
   if(!g)throw E(404,'Không tìm thấy mã giáo viên hướng dẫn');if(!sameSchool(g.school,school))throw E(403,'Giáo viên này thuộc '+g.school+'. Bạn chỉ chọn được giáo viên cùng trường.');return g}
-function mentorOf(u){var g=u.role==='S'&&u.gvId&&getUser(u.gvId);return g&&g.gv&&!g.lock&&sameSchool(g.school,u.profile&&u.profile.school)?g:null}
+function waiting(g){return D.users.filter(function(x){return x.role==='S'&&x.gvId===g.id&&x.gvWait&&sameSchool(g.school,x.profile&&x.profile.school)})}
+function mentorOf(u){var g=u.role==='S'&&!u.gvWait&&u.gvId&&getUser(u.gvId);return g&&g.gv&&!g.lock&&sameSchool(g.school,u.profile&&u.profile.school)?g:null}
 function members(g){return D.users.filter(function(x){var m=mentorOf(x);return m&&m.id===g.id})}
 function batches(g){return[{id:0,name:'Nhóm chung'}].concat(g.batches||[])}
 function batchName(g,id){var b=batches(g).find(function(x){return x.id===(id||0)});return b?b.name:''}
 function groupOut(u,g,want){var mine=g.id===u.id,cur=g.cur||0,bid=mine?(batches(g).some(function(x){return x.id===want})?want:cur):u.batch||0;
-  return{gv:{name:g.name,school:g.school||'',code:g.code||'',phone:g.phone||''},batch:{id:bid,name:batchName(g,bid)},batches:mine?batches(g):[],cur:cur,
+  return{gv:{name:g.name,school:g.school||'',code:g.code||'',phone:g.phone||''},batch:{id:bid,name:batchName(g,bid)},batches:mine?batches(g):[],cur:cur,pending:mine?waiting(g).map(function(x){var p=x.profile||{};return{id:x.id,name:p.name||x.name,msv:p.msv||''}}):[],
   members:members(g).filter(function(x){return(x.batch||0)===bid}).map(function(x){var p=x.profile||{};return{name:p.name||x.name,msv:mine?p.msv||'':'',phone:mine?p.phone||'':''}}),
   msgs:D.gchat.filter(function(x){return x.g===g.id&&(x.b||0)===bid}).slice(-200).map(function(x){return{me:x.uid===u.id,gv:x.uid===g.id,name:x.n,t:x.t,at:x.at}})}}
 function groupHandle(u,p,m,b,url){var R=function(o){return{status:200,body:Object.assign({ok:true},o)}};
   if(u.role!=='S'&&!u.gv)throw E(403,'Chỉ sinh viên và giảng viên dùng được nhóm thực tập');
   if(p==='/api/group/join'&&m==='POST'){if(u.role!=='S')throw E(403,'Chỉ sinh viên mới nhập mã');if(limited('join'+u.id,10,60000))throw E(429,'Bạn thử quá nhiều lần, hãy đợi một phút');
-    if(!str(b.code,20)){delete u.gvId;delete u.batch;return R({group:null})}var ng=mentorByCode(b.code,u.profile&&u.profile.school);u.gvId=ng.id;u.batch=ng.cur||0;return R({group:groupOut(u,ng)})}
+    if(!str(b.code,20)){delete u.gvId;delete u.batch;delete u.gvWait;return R({group:null})}var ng=mentorByCode(b.code,u.profile&&u.profile.school);
+    if(u.gvId===ng.id&&!u.gvWait)return R({group:groupOut(u,ng)});
+    var again=u.gvId===ng.id;u.gvId=ng.id;u.batch=ng.cur||0;u.gvWait=true;if(!again)notify(ng.id,((u.profile&&u.profile.name)||u.name)+' (MSV '+((u.profile&&u.profile.msv)||'?')+') xin vào nhóm thực tập, chờ bạn duyệt');return R({group:null,waiting:{name:ng.name,school:ng.school}})}
+  if(p==='/api/group/approve'&&m==='POST'){if(!u.gv)throw E(403,'Chỉ dành cho giảng viên');var st=waiting(u).find(function(x){return x.id===String(b.id)});if(!st)throw E(404,'Không tìm thấy yêu cầu');
+    if(b.ok===true){delete st.gvWait;notify(st.id,'Giáo viên hướng dẫn '+u.name+' đã duyệt bạn vào nhóm thực tập')}else{delete st.gvId;delete st.batch;delete st.gvWait;notify(st.id,'Giáo viên hướng dẫn '+u.name+' đã từ chối yêu cầu vào nhóm')}return R({group:groupOut(u,u,b.batch)})}
   if(p==='/api/group/batch'&&m==='POST'){if(!u.gv)throw E(403,'Chỉ dành cho giảng viên');var L=u.batches||[];
     if(b.name!==undefined){var bn=str(b.name,60);if(!bn)throw E(400,'Hãy đặt tên đợt thực tập');if(L.length>=30)throw E(400,'Đã đạt tối đa 30 đợt');if(batches(u).some(function(x){return x.name.toLowerCase()===bn.toLowerCase()}))throw E(409,'Đã có đợt trùng tên');
       var nb={id:L.reduce(function(m2,x){return Math.max(m2,x.id)},0)+1,name:bn};u.batches=L.concat([nb]);u.cur=nb.id}
@@ -255,10 +260,44 @@ function groupHandle(u,p,m,b,url){var R=function(o){return{status:200,body:Objec
   if(p==='/api/group/phone'&&m==='POST'){if(!u.gv)throw E(403,'Chỉ dành cho giảng viên');var ph=str(b.phone,20).replace(/[\s.\-]/g,'');if(ph&&!/^\+?\d{9,12}$/.test(ph))throw E(400,'Số điện thoại chưa hợp lệ');u.phone=ph;return R({group:groupOut(u,u,b.batch)})}
   if(p==='/api/group/school'&&m==='POST'){if(!u.gv)throw E(403,'Chỉ dành cho giảng viên');if(u.school)throw E(409,'Trường đã được chọn. Hãy nhờ quản trị viên nếu cần đổi.');var s=str(b.school,120);if(!s)throw E(400,'Hãy chọn hoặc nhập tên trường');u.school=s;giveCode(u);return R({group:groupOut(u,u)})}
   var g=u.gv?u:mentorOf(u);
+  if(u.role==='S'&&u.gvWait&&p==='/api/group'&&m==='GET'){var wg=getUser(u.gvId);if(wg&&wg.gv&&!wg.lock)return R({group:null,waiting:{name:wg.name,school:wg.school}})}
   var bid=url&&url.searchParams.has('b')?Number(url.searchParams.get('b')):Number.isInteger(b.batch)?b.batch:undefined;
   if(p==='/api/group'&&m==='GET'){if(u.gv)giveCode(u);return R({group:g?groupOut(u,g,bid):null})}
   if(p==='/api/group/send'&&m==='POST'){if(!g)throw E(403,'Bạn chưa tham gia nhóm thực tập');var t=str(b.text,1000);if(!t)throw E(400,'Hãy nhập tin nhắn');if(limited('group'+u.id,30,60000))throw E(429,'Bạn nhắn quá nhanh, hãy đợi một chút');
     var gb=u.gv?(batches(g).some(function(x){return x.id===bid})?bid:g.cur||0):u.batch||0;D.gchat.push({g:g.id,b:gb,uid:u.id,n:(u.role==='S'&&u.profile&&u.profile.name)||u.name,t:t,at:Date.now()});var all=D.gchat.filter(function(x){return x.g===g.id});if(all.length>500){var drop=all[all.length-501];D.gchat=D.gchat.filter(function(x){return x.g!==g.id||x.at>drop.at})}return R({group:groupOut(u,g,gb)})}
+  throw E(404,'Không tìm thấy chức năng này')}
+/* ----- CV PDF ----- */
+var CV_MAX=3e6,cvTrash=[];
+async function cvHandle(u,p,m,b){
+  if(p==='/api/cv'){if(u.role!=='S')throw E(403,'Chỉ sinh viên tải được CV');
+    if(m==='POST'){var f=b.raw;if(!f||f.length<5||f.slice(0,5).toString()!=='%PDF-')throw E(400,'Chỉ nhận file PDF');await pool.query('INSERT INTO nhom4_cv(uid,data) VALUES(?,?) ON DUPLICATE KEY UPDATE data=VALUES(data)',[u.id,f]);u.cv=true}
+    else if(m==='DELETE'){await pool.query('DELETE FROM nhom4_cv WHERE uid=?',[u.id]);u.cv=false}else throw E(404,'Không tìm thấy');
+    return{status:200,body:{ok:true,state:stateFor(u)}}}
+  var id=p.slice(8),t=getUser(id),ok=!!t&&(id===u.id||(u.role==='A'&&!u.gv)||(u.role==='B'&&D.apps.some(function(a){var j=getJob(a.jobId);return a.uid===id&&!a.lk&&j&&j.uid===coId(u)})));
+  if(m!=='GET'||!ok||!t.cv)throw E(404,'Không tìm thấy CV');
+  var rows=(await pool.query('SELECT data FROM nhom4_cv WHERE uid=?',[id]))[0];if(!rows.length)throw E(404,'Không tìm thấy CV');
+  return{status:200,body:{ok:true},file:{name:'cv.pdf',type:'application/pdf',text:rows[0].data}}}
+/* ----- quên mật khẩu qua email (Resend) ----- */
+function mailOn(){return!!(E_.RESEND_API_KEY&&E_.MAIL_FROM)}
+function sha(s){return crypto.createHash('sha256').update(String(s)).digest('hex')}
+async function sendReset(u,base){var tok=hex(32);u.rs={h:sha(tok),exp:Date.now()+30*60000};var link=base+'/#reset='+tok;
+  try{var r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+E_.RESEND_API_KEY,'Content-Type':'application/json'},signal:AbortSignal.timeout(10000),
+      body:JSON.stringify({from:E_.MAIL_FROM,to:[u.email],subject:'JobUp – Đặt lại mật khẩu',text:'Bạn (hoặc ai đó) vừa yêu cầu đặt lại mật khẩu JobUp.\n\nMở liên kết sau trong 30 phút để đặt mật khẩu mới:\n'+link+'\n\nNếu không phải bạn, hãy bỏ qua email này.'})});
+    if(!r.ok){console.error('Gửi email thất bại:',r.status,await r.text());delete u.rs}}catch(e){console.error('Gửi email thất bại:',e.message);delete u.rs}}
+/* ----- nhật ký thực tập hằng tuần ----- */
+function diaryOut(d){var su=getUser(d.uid),p=(su&&su.profile)||{};return Object.assign({},d,{name:p.name||(su&&su.name)||'',msv:p.msv||''})}
+function diaryHandle(u,p,m,b){var R=function(o){return{status:200,body:Object.assign({ok:true},o)}},list;
+  if(u.role!=='S'&&!u.gv)throw E(403,'Chỉ sinh viên và giảng viên dùng được nhật ký thực tập');
+  var mineIds={};if(u.gv)members(u).forEach(function(x){mineIds[x.id]=1});
+  var all=function(){return D.diary.filter(function(d){return u.gv?mineIds[d.uid]:d.uid===u.id}).sort(function(a,c){return c.at-a.at}).slice(0,300).map(diaryOut)};
+  if(p==='/api/diary'&&m==='GET')return R({items:all(),mentor:u.gv?'':((mentorOf(u)||{}).name||'')});
+  if(p==='/api/diary'&&m==='POST'){if(u.role!=='S')throw E(403,'Chỉ sinh viên nộp nhật ký');var g=mentorOf(u);if(!g)throw E(403,'Bạn cần được giáo viên hướng dẫn duyệt vào nhóm trước khi nộp nhật ký');
+    var w=Number(b.week),c=str(b.content,3000);if(!Number.isInteger(w)||w<1||w>52)throw E(400,'Tuần thực tập từ 1 đến 52');if(c.length<20)throw E(400,'Hãy viết nội dung ít nhất 20 ký tự');
+    var ex=D.diary.find(function(d){return d.uid===u.id&&d.week===w});if(ex&&ex.score!=null)throw E(409,'Tuần này đã được chấm, không sửa được nữa');
+    if(ex){ex.content=c;ex.at=Date.now()}else{D.diary.push({id:freeId(D.diary),uid:u.id,week:w,content:c,at:Date.now()});notify(g.id,(u.profile.name||u.name)+' đã nộp nhật ký thực tập tuần '+w)}
+    return R({items:all(),mentor:g.name})}
+  if(p==='/api/diary/grade'&&m==='POST'){if(!u.gv)throw E(403,'Chỉ giảng viên chấm nhật ký');var d=D.diary.find(function(x){return x.id===Number(b.id)});if(!d||!mineIds[d.uid])throw E(404,'Không tìm thấy nhật ký');
+    var s=b.score===''||b.score==null?NaN:Number(b.score);if(!(s>=0&&s<=10))throw E(400,'Điểm từ 0 đến 10');d.score=Math.round(s*10)/10;d.fb=str(b.fb,1000);d.fbAt=Date.now();d.by=u.name;notify(d.uid,'Giảng viên đã nhận xét nhật ký tuần '+d.week+': '+d.score+'/10');return R({items:all()})}
   throw E(404,'Không tìm thấy chức năng này')}
 /* ----- tin nhắn giữa sinh viên và doanh nghiệp ----- */
 function chatMine(u){if(u.role==='S')return D.apps.filter(function(a){return a.uid===u.id});if(u.role!=='B')throw E(403,'Không áp dụng cho tài khoản này');
@@ -451,6 +490,7 @@ async function dispatch(m,p,url,b,ctx){var R=function(o){return{status:200,body:
   if(p==='/api/health')return R({ok:true});
   if(p==='/api/stats'&&m==='GET')return R(publicStats());
   if(p==='/api/register'&&m==='POST'){var role=b.role,name=str(b.name,80),email=str(b.email,120).toLowerCase(),pw=typeof b.password==='string'?b.password:'';
+    if(b.agree!==true)throw E(400,'Bạn cần đồng ý với Chính sách quyền riêng tư');
     if(role==='G'){if(cfg().maintenance)throw E(503,MAINT);if(!name)throw E(400,'Hãy nhập họ và tên');if(!EMAIL.test(email))throw E(400,'Email chưa hợp lệ');if(pw.length<8||pw.length>200)throw E(400,'Mật khẩu giảng viên cần từ 8 ký tự');var gs=str(b.school,120);if(!gs)throw E(400,'Hãy chọn hoặc nhập trường đang công tác');
       if(getUserByEmail(email))throw E(409,'Email này đã có tài khoản, hãy đăng nhập');var gid=await createUser({role:'A',email:email,name:name,password:pw}),gu=getUser(gid);gu.gv=true;gu.school=gs;gu.cho=true;gu.lock=true;gu.seenGuide=true;
       D.users.filter(function(x){return x.role==='A'&&!x.gv}).forEach(function(x){notify(x.id,'Giảng viên '+name+' ('+email+') đang chờ bạn duyệt')});log(gid,'dang_ky',gid,'giảng viên '+email);return R({ok:true,pending:true})}
@@ -458,22 +498,25 @@ async function dispatch(m,p,url,b,ctx){var R=function(o){return{status:200,body:
     if((role==='S'&&!cfg().regStudent)||(role==='B'&&!cfg().regBusiness))throw E(403,role==='S'?'Hiện chưa mở đăng ký tài khoản sinh viên':'Hiện chưa mở đăng ký tài khoản doanh nghiệp');
     if(!name)throw E(400,'Hãy nhập '+(role==='S'?'họ và tên':'tên công ty'));if(!EMAIL.test(email))throw E(400,'Email chưa hợp lệ');if(pw.length<6||pw.length>200)throw E(400,'Mật khẩu cần từ 6 ký tự');
     var msv=str(b.msv,20),school=str(b.school,120);if(role==='S'){if(!MSV.test(msv))throw E(400,'Mã sinh viên gồm 4 đến 20 chữ hoặc số');if(!school)throw E(400,'Hãy chọn hoặc nhập tên trường đang học')}var gvm=role==='S'&&str(b.code,20)?mentorByCode(b.code,school):null;var gvb=gvm?gvm.cur||0:0;
-    if(getUserByEmail(email))throw E(409,'Email này đã có tài khoản, hãy đăng nhập');var id=await createUser({role:role,email:email,name:name,password:pw});if(role==='S'){var np=getUser(id).profile;np.school=school;np.msv=msv;if(gvm){getUser(id).gvId=gvm.id;getUser(id).batch=gvb}}log(id,'dang_ky',id,role+' '+email);setSess(ctx,id,0);return R({ok:true,state:stateFor(getUser(id))})}
+    if(getUserByEmail(email))throw E(409,'Email này đã có tài khoản, hãy đăng nhập');var id=await createUser({role:role,email:email,name:name,password:pw});if(role==='S'){var np=getUser(id).profile;np.school=school;np.msv=msv;if(gvm){var nu2=getUser(id);nu2.gvId=gvm.id;nu2.batch=gvb;nu2.gvWait=true;notify(gvm.id,name+' (MSV '+msv+') xin vào nhóm thực tập, chờ bạn duyệt')}}log(id,'dang_ky',id,role+' '+email);setSess(ctx,id,0);return R({ok:true,state:stateFor(getUser(id))})}
   if(p==='/api/login'&&m==='POST'){var em=str(b.email,120).toLowerCase(),row=getUserByEmail(em),good=row&&await checkPw(typeof b.password==='string'?b.password:'',row.pass);
     if(!good){log(null,'dang_nhap_that_bai',em,'');throw E(401,'Email hoặc mật khẩu chưa đúng')}if(row.lock)throw E(403,row.cho?'Tài khoản giảng viên đang chờ quản trị viên duyệt':'Tài khoản đã bị khóa');if(cfg().maintenance&&row.role!=='A')throw E(503,MAINT);
     row.lastLogin=new Date().toISOString();log(row.id,'dang_nhap',row.id,'');setSess(ctx,row.id,row.ver||0);return R({ok:true,state:stateFor(row)})}
-  if(p==='/api/forgot'&&m==='POST')return R({ok:true,emailOn:false});
-  if(p==='/api/reset'&&m==='POST')throw E(400,'Bản một file không có email. Hãy nhờ quản trị viên đặt lại mật khẩu cho bạn.');
+  if(p==='/api/forgot'&&m==='POST'){if(!mailOn())return R({ok:true,emailOn:false});if(limited('forgot'+ctx.ip,5,60000))throw E(429,'Bạn thử quá nhiều lần, hãy đợi một phút');
+    var fu=getUserByEmail(str(b.email,120).toLowerCase());if(fu&&!fu.lock&&!(fu.rs&&fu.rs.exp-Date.now()>28*60000))await sendReset(fu,ctx.base);return R({ok:true,emailOn:true})}
+  if(p==='/api/reset'&&m==='POST'){if(limited('reset'+ctx.ip,10,60000))throw E(429,'Bạn thử quá nhiều lần, hãy đợi một phút');var h=sha(b.token),ru=D.users.find(function(x){return x.rs&&x.rs.h===h&&x.rs.exp>Date.now()}),npw=typeof b.password==='string'?b.password:'';
+    if(!ru)throw E(400,'Liên kết không hợp lệ hoặc đã hết hạn');var min=ru.role==='A'?8:6;if(npw.length<min||npw.length>200)throw E(400,'Mật khẩu cần từ '+min+' ký tự');ru.pass=await hashPw(npw);ru.ver=(ru.ver||0)+1;delete ru.rs;log(ru.id,'dat_lai_mk_email',ru.email,'');return R({ok:true})}
   if(p==='/api/logout'&&m==='POST'){setSess(ctx,null);return R({ok:true})}
   if(p.indexOf('/api/pay/')===0&&(m==='GET'||m==='POST'))return payCallback(m,p,url,b);
   var u=meNow(ctx);if(!u)return{status:401,body:{ok:false,error:'Bạn chưa đăng nhập hoặc phiên đã hết hạn'}};
   if(cfg().maintenance&&u.role!=='A')throw E(503,MAINT);
-  if(u.gv){var cho=['/api/group/batch','/api/group/phone','/api/group','/api/group/send','/api/group/school','/api/state','/api/sync','/api/password','/api/logout-others','/api/me/export','/api/admin/interns','/api/admin/export/interns'];
+  if(u.gv){var cho=['/api/group/approve','/api/diary','/api/diary/grade','/api/group/batch','/api/group/phone','/api/group','/api/group/send','/api/group/school','/api/state','/api/sync','/api/password','/api/logout-others','/api/me/export','/api/admin/interns','/api/admin/export/interns'];
     if(cho.indexOf(p)<0||(p.indexOf('/api/admin/')===0&&m!=='GET'))throw E(403,'Tài khoản giảng viên chỉ được xem phần theo dõi thực tập');
     if(p==='/api/sync'){var mine=(((b.changes||{}).users||{}).up||[]).filter(function(x){return x&&x.id===u.id});b={changes:{users:{up:mine},notes:(b.changes||{}).notes}}}}
   if(p.indexOf('/api/admin/')===0){if(u.role!=='A')throw E(403,'Chỉ quản trị viên mới dùng được chức năng này');return adminHandle(u,p,m,url,b)}
   if(p.indexOf('/api/chat')===0)return chatHandle(u,p,m,b);
   if(p.indexOf('/api/group')===0)return groupHandle(u,p,m,b,url);
+  if(p.indexOf('/api/diary')===0)return diaryHandle(u,p,m,b);
   if(p==='/api/intern/report'&&m==='POST')return internReport(u,b);
   if(p==='/api/jobs/view'&&m==='POST'){var j=getJob(Number(b.jid));if(u.role==='S'&&j&&isOpen(j)){var now=Date.now(),ex=D.views.find(function(v){return v.jid===j.id&&v.uid===u.id});if(!ex)D.views.push({jid:j.id,uid:u.id,n:1,last:now});else if(now-ex.last>600000){ex.n++;ex.last=now}}return R({ok:true})}
   if(p==='/api/billing'&&m==='GET'){if(u.role!=='B'&&u.role!=='S')throw E(403,'Không áp dụng cho tài khoản này');var en2=PAY.enabled(E_),mine=D.orders.filter(function(o){return o.uid===u.id}).slice(-20).reverse().map(orderOut);
@@ -509,7 +552,7 @@ async function dispatch(m,p,url,b,ctx){var R=function(o){return{status:200,body:
   if(p==='/api/sync'&&m==='POST'){applySync(u,b.changes||{});return R({ok:true,state:stateFor(getUser(u.id))})}
   if(p==='/api/test/start'&&m==='POST'){var r1=tx(function(){return testStart(u,Number(b.jid))});return R({ok:true,end:r1.end,resumed:!!r1.resumed,qi:r1.qi||null,state:stateFor(u)})}
   if(p==='/api/test/submit'&&m==='POST'){var rec=tx(function(){return testSubmit(u,Number(b.jid),b.answers)});return R({ok:true,rec:rec,state:stateFor(u)})}
-  if(p.indexOf('/api/cv')===0)throw E(400,'Bản một file chưa hỗ trợ tải CV PDF. Hãy dán liên kết CV/portfolio vào hồ sơ.');
+  if(p.indexOf('/api/cv')===0)return cvHandle(u,p,m,b);
   return{status:404,body:{ok:false,error:'Không tìm thấy'}}}
 
 /* ----- HTTP ----- */
@@ -538,7 +581,7 @@ async function ensureAdminFromEnv(){reseedFromEnv();syncSeeds();if(!hasAdmin()&&
 async function handle(req,res){
   const url=new URL(req.url,'http://x'),p=url.pathname,m=req.method;
   if(m==='GET'&&(p==='/'||p==='/index.html'))return send(res,200,fs.readFileSync(path.join(__dirname,'public','index.html')),{'Content-Type':'text/html; charset=utf-8'});
-  var st={'/manifest.webmanifest':'application/manifest+json','/sw.js':'text/javascript','/icon-192.png':'image/png','/icon-512.png':'image/png'}[p];if(m==='GET'&&st)return send(res,200,fs.readFileSync(path.join(__dirname,'public',p.slice(1))),{'Content-Type':st});
+  var st={'/manifest.webmanifest':'application/manifest+json','/sw.js':'text/javascript','/icon-192.png':'image/png','/icon-512.png':'image/png','/privacy.html':'text/html; charset=utf-8'}[p];if(m==='GET'&&st)return send(res,200,fs.readFileSync(path.join(__dirname,'public',p.slice(1))),{'Content-Type':st});
   if(m==='GET'&&p==='/setup')return hasAdmin()?send(res,404,'Không tìm thấy'):send(res,200,SETUP,{'Content-Type':'text/html; charset=utf-8'});
   if(p==='/api/health')return send(res,200,{ok:true});
   var fm=p.match(/^\/feed\/([0-9a-f]{32})\.csv$/);if(m==='GET'&&fm){if(limited('feed'+fm[1],30,60000))return send(res,429,'Quá nhiều yêu cầu');var fco=D.users.find(function(x){return x.role==='B'&&!x.owner&&x.bill&&x.bill.feed===fm[1]&&proOn(x)});return fco?send(res,200,feedCsv(fco),{'Content-Type':'text/csv; charset=utf-8','Cache-Control':'no-store'}):send(res,404,'Không tìm thấy')}
@@ -547,8 +590,8 @@ async function handle(req,res){
   var tok=verifyTok(cookieOf(req,'nhom4')),ctx={uid:tok&&tok.u,v:tok?tok.v:0,ip:ipOf(req),base:(E_.PUBLIC_URL||(String(req.headers['x-forwarded-proto']||'http').split(',')[0]+'://'+(req.headers['x-forwarded-host']||req.headers.host))).replace(/\/+$/,'')};
   if(p==='/api/events'){if(SL){res.writeHead(204,Object.assign({'Cache-Control':'no-store'},HDR));return res.end()}res.writeHead(200,Object.assign({'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive','X-Accel-Buffering':'no'},HDR));res.write('retry: 30000\n\n');var iv=setInterval(function(){res.write(': ping\n\n')},25000);req.on('close',function(){clearInterval(iv)});return}
   if(['/api/login','/api/register','/api/setup-admin'].indexOf(p)>-1&&limited(p+ipOf(req),10,60000))return send(res,429,{ok:false,error:'Bạn thao tác quá nhanh, hãy thử lại sau một phút'});
-  var b={};if(m!=='GET'&&m!=='HEAD'){var raw=await readBody(req,2e6);if(raw.length&&(req.headers['content-type']||'').indexOf('json')>-1){try{b=JSON.parse(raw.toString('utf8'))}catch(e){throw E(400,'Dữ liệu không hợp lệ')}}}
-  var r=p==='/api/setup-admin'&&m==='POST'?await setupAdmin(b,ctx):await dispatch(m,p,url,b,ctx);mark();
+  var b={};if(p==='/api/cv'&&m==='POST')b={raw:await readBody(req,CV_MAX)};else if(m!=='GET'&&m!=='HEAD'){var raw=await readBody(req,2e6);if(raw.length&&(req.headers['content-type']||'').indexOf('json')>-1){try{b=JSON.parse(raw.toString('utf8'))}catch(e){throw E(400,'Dữ liệu không hợp lệ')}}}
+  var r=p==='/api/setup-admin'&&m==='POST'?await setupAdmin(b,ctx):await dispatch(m,p,url,b,ctx);mark();while(cvTrash.length)await pool.query('DELETE FROM nhom4_cv WHERE uid=?',[cvTrash.pop()]);
   var extra={};if(ctx.set){var sec=req.headers['x-forwarded-proto']==='https'?'; Secure':'';extra['Set-Cookie']=ctx.set.clear?'nhom4=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'+sec:'nhom4='+sign(ctx.set.u,ctx.set.v)+'; HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000'+sec}
   if(r.redirect){res.writeHead(302,Object.assign({'Location':r.redirect,'Cache-Control':'no-store'},HDR));return res.end()}
   if(r.file){extra['Content-Disposition']='attachment; filename="'+r.file.name+'"';extra['Content-Type']=r.file.type;res.writeHead(200,Object.assign({'Cache-Control':'no-store'},HDR,extra));return res.end(r.file.text)}
