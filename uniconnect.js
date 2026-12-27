@@ -63,7 +63,7 @@ async function createUser(o){var id='u_'+hex(6),u={id:id,email:o.email,role:o.ro
 function deleteJob(id){D.views=D.views.filter(function(x){return x.jid!==id});['apps','reps','tests'].forEach(function(t){D[t]=D[t].filter(function(x){return(x.jobId||x.jid)!==id})});D.jobs=D.jobs.filter(function(j){return j.id!==id})}
 function deleteUser(t){D.users.filter(function(u){return u.owner===t.id}).forEach(deleteUser);D.views=D.views.filter(function(x){return x.uid!==t.id});
   D.jobs.filter(function(j){return j.uid===t.id}).forEach(function(j){deleteJob(j.id)});['apps','reps','tests','revs','notes'].forEach(function(k){D[k]=D[k].filter(function(x){return x.uid!==t.id})});D.users=D.users.filter(function(u){return u.id!==t.id})}
-function hasAdmin(){return D.users.some(function(u){return u.role==='A'})}
+function hasAdmin(){return D.users.some(function(u){return u.role==='A'&&!u.gv})}
 function seedJobs(){if(D.jobs.length)return;SEED.forEach(function(j,n){var o=Object.assign({},j);o.id=n+1;o.rm=false;D.jobs.push(o)});D.cfg.seedN=SEED.length}
 /* Bổ sung tin mẫu mới vào database cũ: chỉ thêm các tin chưa từng nạp (seedN), không đụng tới tin đã có hay tin quản trị đã xóa */
 var LEGACY_SEED=25;
@@ -325,10 +325,10 @@ function setSess(ctx,id,v){ctx.set=id?{u:id,v:v||0}:{clear:true}}
 async function adminHandle(u,p,m,url,b){var R=function(o){return{status:200,body:Object.assign({ok:true},o)}},rest=p.slice(11),sp=function(k){return url.searchParams.get(k)||''};
   if(rest==='overview'&&m==='GET')return R({ov:overview()});
   if(rest==='users'&&m==='GET'){var qq=sp('q').toLowerCase().trim(),role=sp('f1'),st=sp('f2'),jc={},ac={};D.jobs.forEach(function(j){if(j.uid)jc[j.uid]=(jc[j.uid]||0)+1});D.apps.forEach(function(a){ac[a.uid]=(ac[a.uid]||0)+1});
-    var L=D.users.slice().reverse().filter(function(x){return(!role||x.role===role)&&(!st||(st==='locked'?x.lock:st==='verified'?x.vf:st==='unverified'?x.role==='B'&&!x.vf:true))&&has(x.email+' '+(x.name||''),qq)}).map(function(x){return{id:x.id,gv:!!x.gv,email:x.email,name:x.name,role:x.role,lock:!!x.lock,vf:!!x.vf,createdAt:x.createdAt||'',lastLogin:x.lastLogin||'',jobs:jc[x.id]||0,apps:ac[x.id]||0,vfReq:!!x.vfReq}});return R(page(L,url))}
+    var L=D.users.slice().reverse().filter(function(x){return(!role||x.role===role)&&(!st||(st==='locked'?x.lock:st==='verified'?x.vf:st==='unverified'?x.role==='B'&&!x.vf:true))&&has(x.email+' '+(x.name||''),qq)}).map(function(x){return{id:x.id,gv:!!x.gv,cho:!!x.cho,email:x.email,name:x.name,role:x.role,lock:!!x.lock,vf:!!x.vf,createdAt:x.createdAt||'',lastLogin:x.lastLogin||'',jobs:jc[x.id]||0,apps:ac[x.id]||0,vfReq:!!x.vfReq}});return R(page(L,url))}
   if(rest==='user'&&m==='POST'){var t=getUser(String(b.id||'')),a=b.action;if(!t)throw E(404,'Không tìm thấy tài khoản');if(t.role==='A'&&!t.gv&&!(t.id===u.id&&a==='logout'))throw E(403,'Không thể thao tác trên tài khoản quản trị');var temp;
     if(a==='reset')temp=hex(8).slice(0,10);var ph=temp?await hashPw(temp):null;
-    tx(function(){if(a==='lock'||a==='unlock'){t.lock=a==='lock';t.ver=(t.ver||0)+1;log(u.id,a==='lock'?'admin_khoa':'admin_mo_khoa',t.email,'')}
+    tx(function(){if(a==='lock'||a==='unlock'){delete t.cho;t.lock=a==='lock';t.ver=(t.ver||0)+1;log(u.id,a==='lock'?'admin_khoa':'admin_mo_khoa',t.email,'')}
       else if(a==='verify'||a==='unverify'){if(t.role!=='B')throw E(400,'Chỉ xác minh được doanh nghiệp');t.vf=a==='verify';if(t.vf)delete t.vfReq;if(t.vf)notify(t.id,'Doanh nghiệp của bạn đã được quản trị viên xác minh');log(u.id,t.vf?'admin_xac_minh':'admin_bo_xac_minh',t.email,'')}
       else if(a==='vfreject'){if(!t.vfReq)throw E(400,'Không có yêu cầu xác minh nào đang chờ');var vo=D.orders.find(function(x){return x.id===t.vfReq.order});if(vo)vo.note='Từ chối xác minh, cần hoàn tiền thủ công';delete t.vfReq;notify(t.id,'Yêu cầu xác minh chưa được chấp nhận. Phí sẽ được hoàn lại cho bạn.');log(u.id,'admin_tu_choi_xm',t.email,'')}
       else if(a==='reset'){t.pass=ph;t.ver=(t.ver||0)+1;log(u.id,'admin_dat_lai_mk',t.email,'')}
@@ -393,12 +393,15 @@ async function dispatch(m,p,url,b,ctx){var R=function(o){return{status:200,body:
   if(p==='/api/health')return R({ok:true});
   if(p==='/api/stats'&&m==='GET')return R(publicStats());
   if(p==='/api/register'&&m==='POST'){var role=b.role,name=str(b.name,80),email=str(b.email,120).toLowerCase(),pw=typeof b.password==='string'?b.password:'';
+    if(role==='G'){if(cfg().maintenance)throw E(503,MAINT);if(!name)throw E(400,'Hãy nhập họ và tên');if(!EMAIL.test(email))throw E(400,'Email chưa hợp lệ');if(pw.length<8||pw.length>200)throw E(400,'Mật khẩu giảng viên cần từ 8 ký tự');
+      if(getUserByEmail(email))throw E(409,'Email này đã có tài khoản, hãy đăng nhập');var gid=await createUser({role:'A',email:email,name:name,password:pw}),gu=getUser(gid);gu.gv=true;gu.cho=true;gu.lock=true;gu.seenGuide=true;
+      D.users.filter(function(x){return x.role==='A'&&!x.gv}).forEach(function(x){notify(x.id,'Giảng viên '+name+' ('+email+') đang chờ bạn duyệt')});log(gid,'dang_ky',gid,'giảng viên '+email);return R({ok:true,pending:true})}
     if(role==='A')throw E(403,'Tài khoản quản trị chỉ tạo được ở màn hình thiết lập hoặc trong trang quản trị');if(role!=='S'&&role!=='B')throw E(400,'Vai trò không hợp lệ');if(cfg().maintenance)throw E(503,MAINT);
     if((role==='S'&&!cfg().regStudent)||(role==='B'&&!cfg().regBusiness))throw E(403,role==='S'?'Hiện chưa mở đăng ký tài khoản sinh viên':'Hiện chưa mở đăng ký tài khoản doanh nghiệp');
     if(!name)throw E(400,'Hãy nhập '+(role==='S'?'họ và tên':'tên công ty'));if(!EMAIL.test(email))throw E(400,'Email chưa hợp lệ');if(pw.length<6||pw.length>200)throw E(400,'Mật khẩu cần từ 6 ký tự');
     if(getUserByEmail(email))throw E(409,'Email này đã có tài khoản, hãy đăng nhập');var id=await createUser({role:role,email:email,name:name,password:pw});log(id,'dang_ky',id,role+' '+email);setSess(ctx,id,0);return R({ok:true,state:stateFor(getUser(id))})}
   if(p==='/api/login'&&m==='POST'){var em=str(b.email,120).toLowerCase(),row=getUserByEmail(em),good=row&&await checkPw(typeof b.password==='string'?b.password:'',row.pass);
-    if(!good){log(null,'dang_nhap_that_bai',em,'');throw E(401,'Email hoặc mật khẩu chưa đúng')}if(row.lock)throw E(403,'Tài khoản đã bị khóa');if(cfg().maintenance&&row.role!=='A')throw E(503,MAINT);
+    if(!good){log(null,'dang_nhap_that_bai',em,'');throw E(401,'Email hoặc mật khẩu chưa đúng')}if(row.lock)throw E(403,row.cho?'Tài khoản giảng viên đang chờ quản trị viên duyệt':'Tài khoản đã bị khóa');if(cfg().maintenance&&row.role!=='A')throw E(503,MAINT);
     row.lastLogin=new Date().toISOString();log(row.id,'dang_nhap',row.id,'');setSess(ctx,row.id,row.ver||0);return R({ok:true,state:stateFor(row)})}
   if(p==='/api/forgot'&&m==='POST')return R({ok:true,emailOn:false});
   if(p==='/api/reset'&&m==='POST')throw E(400,'Bản một file không có email. Hãy nhờ quản trị viên đặt lại mật khẩu cho bạn.');

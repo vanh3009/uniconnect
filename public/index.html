@@ -304,6 +304,7 @@ body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px
         <div class="seg" id="nR" role="group" aria-label="Vai trò" style="margin:4px 0 0">
           <button data-role="S" aria-pressed="true">Sinh viên</button>
           <button data-role="B" aria-pressed="false">Doanh nghiệp</button>
+          <button data-role="G" aria-pressed="false">Giảng viên</button>
         </div></div>
       <label class="full"><span id="lN">Họ và tên</span><input id="uN" autocomplete="name"></label>
       <label class="full">Email<input id="uE" type="email" autocomplete="email"></label>
@@ -871,8 +872,8 @@ function aUs(){api('/api/admin/users'+aQs()).then(function(r){if(!r.ok)return aE
   var ro=[['','Mọi vai trò'],['S','Sinh viên'],['B','Doanh nghiệp'],['A','Quản trị viên']],st=[['','Mọi trạng thái'],['locked','Bị khóa'],['verified','Đã xác minh'],['unverified','Doanh nghiệp chưa xác minh']],RL={S:'Sinh viên',B:'Doanh nghiệp',A:'Quản trị viên'},RC={S:'mut',B:'brand',A:'warn'};
   $('aBody').innerHTML='<details class="card" style="margin-bottom:14px"><summary><b>+ Tạo tài khoản quản trị hoặc giảng viên</b></summary><div class="bar" style="margin-top:10px"><select id="naR" aria-label="Loại tài khoản"><option value="">Quản trị viên (toàn quyền)</option><option value="gv">Giảng viên (chỉ xem thực tập)</option></select><input id="naE" type="email" placeholder="Email" aria-label="Email quản trị viên mới"><input id="naN" placeholder="Tên hiển thị" aria-label="Tên hiển thị"><input id="naP" type="password" placeholder="Mật khẩu (từ 8 ký tự)" aria-label="Mật khẩu"><button class="btn" id="aNewAdmin" type="button">Tạo</button></div></details>'+
    aFilter('Tìm theo email hoặc tên',[['f1','Vai trò',ro],['f2','Trạng thái',st]])+
-   (r.items.length?r.items.map(function(u){var adm=u.role==='A'&&!u.gv;return '<div class="it"><span class="av'+(u.lock?' bad':'')+'" aria-hidden="true">'+ini(u.name||u.email)+'</span><div class="bd"><h3>'+esc(u.name||'(chưa có tên)')+' '+tg(u.gv?'Giảng viên':RL[u.role],RC[u.role])+(u.lock?tg('Đã khóa','bad'):'')+(u.vf?tg('Đã xác minh','ok'):u.role==='B'?tg('Chưa xác minh','warn'):'')+(u.vfReq?tg('Đã đóng phí xác minh, chờ duyệt','brand'):'')+'</h3><div class="mt"><span>'+esc(u.email)+'</span></div><div class="mt"><span>Tạo '+(u.createdAt?new Date(u.createdAt).toLocaleDateString('vi-VN'):'—')+'</span><span>Đăng nhập gần nhất: '+(u.lastLogin?fdt(u.lastLogin):'chưa có')+'</span>'+(u.role==='B'?'<span>'+u.jobs+' tin</span>':'')+(u.role==='S'?'<span>'+u.apps+' đơn</span>':'')+'</div></div>'+
-    (adm?'':'<div class="acts">'+(u.role==='B'?'<button class="btn ghost sm" data-au="'+(u.vf?'unverify':'verify')+'" data-id="'+u.id+'">'+(u.vf?'Bỏ xác minh':'Xác minh')+'</button>'+(u.vfReq?'<button class="btn danger ghost sm" data-au="vfreject" data-id="'+u.id+'">Từ chối và hoàn phí</button>':''):'')+'<button class="btn ghost sm" data-au="'+(u.lock?'unlock':'lock')+'" data-id="'+u.id+'">'+(u.lock?'Mở khóa':'Khóa')+'</button><button class="btn ghost sm" data-au="reset" data-id="'+u.id+'">Đặt lại mật khẩu</button><button class="btn ghost sm" data-au="logout" data-id="'+u.id+'">Đăng xuất mọi thiết bị</button><button class="btn danger ghost sm" data-au="delete" data-id="'+u.id+'">Xóa</button></div>')+'</div>'}).join(''):'<div class="empty card">Không có tài khoản nào khớp.</div>')+aPager(r)})}
+   (r.items.length?r.items.map(function(u){var adm=u.role==='A'&&!u.gv;return '<div class="it"><span class="av'+(u.lock?' bad':'')+'" aria-hidden="true">'+ini(u.name||u.email)+'</span><div class="bd"><h3>'+esc(u.name||'(chưa có tên)')+' '+tg(u.gv?'Giảng viên':RL[u.role],RC[u.role])+(u.cho?tg('Chờ duyệt','warn'):u.lock?tg('Đã khóa','bad'):'')+(u.vf?tg('Đã xác minh','ok'):u.role==='B'?tg('Chưa xác minh','warn'):'')+(u.vfReq?tg('Đã đóng phí xác minh, chờ duyệt','brand'):'')+'</h3><div class="mt"><span>'+esc(u.email)+'</span></div><div class="mt"><span>Tạo '+(u.createdAt?new Date(u.createdAt).toLocaleDateString('vi-VN'):'—')+'</span><span>Đăng nhập gần nhất: '+(u.lastLogin?fdt(u.lastLogin):'chưa có')+'</span>'+(u.role==='B'?'<span>'+u.jobs+' tin</span>':'')+(u.role==='S'?'<span>'+u.apps+' đơn</span>':'')+'</div></div>'+
+    (adm?'':'<div class="acts">'+(u.role==='B'?'<button class="btn ghost sm" data-au="'+(u.vf?'unverify':'verify')+'" data-id="'+u.id+'">'+(u.vf?'Bỏ xác minh':'Xác minh')+'</button>'+(u.vfReq?'<button class="btn danger ghost sm" data-au="vfreject" data-id="'+u.id+'">Từ chối và hoàn phí</button>':''):'')+'<button class="btn ghost sm" data-au="'+(u.lock?'unlock':'lock')+'" data-id="'+u.id+'">'+(u.cho?'Duyệt':u.lock?'Mở khóa':'Khóa')+'</button><button class="btn ghost sm" data-au="reset" data-id="'+u.id+'">Đặt lại mật khẩu</button><button class="btn ghost sm" data-au="logout" data-id="'+u.id+'">Đăng xuất mọi thiết bị</button><button class="btn danger ghost sm" data-au="delete" data-id="'+u.id+'">Xóa</button></div>')+'</div>'}).join(''):'<div class="empty card">Không có tài khoản nào khớp.</div>')+aPager(r)})}
 function aRv(){api('/api/admin/reviews'+aQs()).then(function(r){if(!r.ok)return aErr(r);ADM.rv=r.items;
   $('aBody').innerHTML=(r.items.length?r.items.map(function(x,i){return '<div class="it"><span class="av warn" aria-hidden="true">★</span><div class="bd"><h3>'+esc(x.co)+' '+tg('★ '+x.r+'/5','warn')+'</h3><div class="mt"><span>Bởi '+esc(x.name||'')+'</span></div>'+(x.t?'<p class="note" style="margin:6px 0 0">“'+esc(x.t)+'”</p>':'')+'</div><div class="acts"><button class="btn danger ghost sm" data-arv="'+i+'">Xóa đánh giá</button></div></div>'}).join(''):'<div class="empty card">Chưa có đánh giá nào.</div>')+aPager(r)})}
 function aSt(){api('/api/admin/settings').then(function(r){if(!r.ok)return aErr(r);var c=r.cfg,ck=function(id,v,t,d){return '<label class="sw"><input type="checkbox" class="tgl" id="'+id+'"'+(v?' checked':'')+'><span>'+t+(d?'<small>'+d+'</small>':'')+'</span></label>'};
@@ -1025,7 +1026,7 @@ function hh(n){return Array.prototype.map.call(n,function(x){return ('0'+x.toStr
 function rnd(){var a=new Uint8Array(8);crypto.getRandomValues(a);return hh(a)}
 function hx(p,salt){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+p)).then(function(b){return hh(new Uint8Array(b))})}
 function setAuth(m){amode=m;$('fIn').hidden=m!=='in';$('fUp').hidden=m!=='up';Array.prototype.forEach.call($('nA').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-auth')===m)});$('eIn').textContent='';$('eUp').textContent=''}
-function setArole(r){arole=r;Array.prototype.forEach.call($('nR').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-role')===r)});$('lN').textContent=r==='S'?'Họ và tên':r==='A'?'Tên hiển thị':'Tên công ty'}
+function setArole(r){arole=r;Array.prototype.forEach.call($('nR').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-role')===r)});$('lN').textContent=r==='S'||r==='G'?'Họ và tên':r==='A'?'Tên hiển thị':'Tên công ty'}
 document.querySelectorAll('[data-auth]').forEach(function(b){b.onclick=function(){setAuth(b.getAttribute('data-auth'))}});
 document.querySelectorAll('[data-role]').forEach(function(b){b.onclick=function(){setArole(b.getAttribute('data-role'))}});
 $('aIn').onclick=function(){
@@ -1036,13 +1037,15 @@ $('aIn').onclick=function(){
 };
 $('aUp').onclick=function(){
  var e=$('eUp'),nm=$('uN').value.trim(),em=$('uE').value.trim().toLowerCase(),pw=$('uP').value;
- if(!nm){e.textContent='Hãy nhập '+(arole==='S'?'họ và tên':'tên công ty');return}
+ if(!nm){e.textContent='Hãy nhập '+(arole==='B'?'tên công ty':'họ và tên');return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){e.textContent='Email chưa hợp lệ';return}
- if(pw.length<6){e.textContent='Mật khẩu cần ít nhất 6 ký tự';return}
+ if(pw.length<(arole==='G'?8:6)){e.textContent='Mật khẩu cần ít nhất '+(arole==='G'?8:6)+' ký tự';return}
  if(pw!==$('uP2').value){e.textContent='Hai mật khẩu chưa giống nhau';return}
  api('/api/register','POST',{role:arole,name:nm,email:em,password:pw}).then(function(x){
   if(!x.ok){e.textContent=x.error||'Không tạo được tài khoản';return}
-  e.textContent='';['uN','uE','uP','uP2'].forEach(function(i){$(i).value=''});login(applyState(x.state));startPoll();toast('Đã tạo tài khoản')});
+  e.textContent='';['uN','uE','uP','uP2'].forEach(function(i){$(i).value=''});
+  if(x.pending){setAuth('in');$('eIn').textContent='Đã gửi đăng ký giảng viên. Bạn đăng nhập được sau khi quản trị viên duyệt.';return}
+  login(applyState(x.state));startPoll();toast('Đã tạo tài khoản')});
 };
 $('switch').onclick=function(){api('/api/logout','POST',{}).then(function(){stopPoll();S.uid='';COLS.forEach(function(c){S[c]=[]});S.tests=[];S.saved=[];S.sp={name:'',school:'',major:'',skills:''};LAST={};ADM.on=0;$('aMsg').innerHTML='';setRole('');setAuth('in')})};
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){showTab(b.getAttribute('data-tab'))}});
