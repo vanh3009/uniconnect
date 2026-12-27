@@ -626,10 +626,10 @@ $('dui').addEventListener('change',function(e){if(e.target.id==='duiHc'){UI.hc=e
 $('dg').addEventListener('click',function(e){if(e.target.id==='dgX')$('dg').close()});
 $('dg').addEventListener('close',function(){var u=cur();if(u&&!u.seenGuide){u.seenGuide=true;save()}});
 function initSplash(){var sp=$('splash');if(!sp)return;var wr=document.querySelector('.wrap');if(wr)wr.inert=true;
-  var cnt=[[ST.jobs,'Tin tuyển dụng'],[ST.businesses,'Doanh nghiệp'],[ST.students,'Sinh viên']];
-  $('spS').innerHTML=cnt.map(function(c){return '<div class="sp-st"><b data-n="'+c[0]+'">0</b><span>'+c[1]+'</span></div>'}).join('');
+  var cnt=[[ST.jobs,'Tin tuyển dụng'],[FIELDS.length,'Lĩnh vực nghề nghiệp'],[100,'Miễn phí cho sinh viên','%']];
+  $('spS').innerHTML=cnt.map(function(c){return '<div class="sp-st"><b data-n="'+c[0]+'" data-s="'+(c[2]||'')+'">0</b><span>'+c[1]+'</span></div>'}).join('');
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  sp.querySelectorAll('.sp-st b').forEach(function(b){var n=+b.getAttribute('data-n'),t0=Date.now();if(rm||!n){b.textContent=n;return}(function st(){var p=Math.min(1,(Date.now()-t0)/900);b.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(st)})()});
+  sp.querySelectorAll('.sp-st b').forEach(function(b){var n=+b.getAttribute('data-n'),u=b.getAttribute('data-s'),t0=Date.now();if(rm||!n){b.textContent=n+u;return}(function st(){var p=Math.min(1,(Date.now()-t0)/900);b.textContent=Math.round(n*p)+u;if(p<1)requestAnimationFrame(st)})()});
   function tick(){var d=new Date();$('spT').textContent=d.toLocaleTimeString('vi-VN');$('spD').textContent='Ngày '+d.toLocaleDateString('vi-VN')}
   tick();var iv=setInterval(tick,1000);
   $('spGo').onclick=function(){clearInterval(iv);sp.classList.add('out');if(wr)wr.inert=false;setTimeout(function(){sp.hidden=true;if(RST){setAuth('in');openReset()}else maybeGuide()},rm?0:350)};
