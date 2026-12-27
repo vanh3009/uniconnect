@@ -2,7 +2,7 @@
   "name": "uniconnect-mysql",
   "version": "1.0.0",
   "private": true,
-  "description": "UniConnect - Kết nối sinh viên và doanh nghiệp (Node.js + MySQL)",
+  "description": "JobUp - Kết nối sinh viên và doanh nghiệp (Node.js + MySQL)",
   "main": "server.js",
   "scripts": {
     "build": "echo build",

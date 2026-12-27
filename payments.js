@@ -1,4 +1,4 @@
-/* UniConnect – cổng thanh toán: VNPay, MoMo, PayOS. Không phụ thuộc thư viện ngoài.
+/* JobUp – cổng thanh toán: VNPay, MoMo, PayOS. Không phụ thuộc thư viện ngoài.
    Mỗi cổng có: create (tạo liên kết thanh toán) và verify (kiểm tra chữ ký khi cổng gọi lại hoặc khách quay về). */
 'use strict';
 const crypto = require('crypto'), https = require('https'), http = require('http');
@@ -66,7 +66,7 @@ async function momoCreate(o, ctx, env) {
   var raw = 'accessKey=' + env.MOMO_ACCESS_KEY + '&amount=' + o.amount + '&extraData=&ipnUrl=' + ipn + '&orderId=' + o.id + '&orderInfo=' + info +
     '&partnerCode=' + env.MOMO_PARTNER_CODE + '&redirectUrl=' + ret + '&requestId=' + o.id + '&requestType=captureWallet';
   var r = await request('POST', env.MOMO_ENDPOINT || 'https://test-payment.momo.vn/v2/gateway/api/create', {
-    partnerCode: env.MOMO_PARTNER_CODE, partnerName: 'UniConnect', storeId: 'UniConnect', requestId: o.id, amount: o.amount, orderId: o.id, orderInfo: info,
+    partnerCode: env.MOMO_PARTNER_CODE, partnerName: 'JobUp', storeId: 'JobUp', requestId: o.id, amount: o.amount, orderId: o.id, orderInfo: info,
     redirectUrl: ret, ipnUrl: ipn, lang: 'vi', requestType: 'captureWallet', autoCapture: true, extraData: '', signature: hmac('sha256', env.MOMO_SECRET_KEY, raw)
   });
   if (!r.json || Number(r.json.resultCode) !== 0 || !r.json.payUrl) throw new Error('MoMo: ' + ((r.json && r.json.message) || 'phản hồi không hợp lệ'));

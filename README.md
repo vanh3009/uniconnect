@@ -1,4 +1,4 @@
-# UniConnect – Node.js + MySQL (bản chạy trên Vercel)
+# JobUp – Node.js + MySQL (bản chạy trên Vercel)
 
 ## Cập nhật website (dành cho người phát triển)
 Website chạy tại https://toanmva.xyz. Repo này đã nối với Vercel: mỗi lần push lên nhánh `main`, Vercel tự build và đưa bản mới lên web sau khoảng một phút.
