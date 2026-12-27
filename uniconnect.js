@@ -202,6 +202,22 @@ function iso(t){return t?new Date(t).toISOString().replace('T',' ').slice(0,19):
 function file(name,type,text){return{status:200,body:{ok:true},file:{name:name,type:type,text:text}}}
 /* sinh viên đã được nhận (thực tập, việc làm) */
 function interns(){return D.apps.filter(function(a){return a.st===3}).map(function(a){var j=getJob(a.jobId)||{};return{name:a.name,school:a.school,major:a.major,job:j.t||'',company:j.id?coName(j):'',ev:a.ev||null}})}
+/* ----- tin nhắn giữa sinh viên và doanh nghiệp ----- */
+function chatMine(u){if(u.role==='S')return D.apps.filter(function(a){return a.uid===u.id});if(u.role!=='B')throw E(403,'Không áp dụng cho tài khoản này');
+  return D.apps.filter(function(a){var j=getJob(a.jobId);return j&&j.uid===coId(u)})}
+function chatOut(a){return{id:a.id,st:a.st,msgs:a.msgs||[],rd:a.rd||{}}}
+function chatHandle(u,p,m,b){var R=function(o){return{status:200,body:Object.assign({ok:true},o)}},mine=chatMine(u);
+  if(p==='/api/chat'&&m==='GET')return R({items:mine.filter(function(a){return a.st>=1||(a.msgs||[]).length}).map(chatOut)});
+  var a=mine.find(function(x){return x.id===Number(b.id)});if(!a)throw E(404,'Không tìm thấy cuộc trò chuyện');var me=u.role;
+  if(p==='/api/chat/read'&&m==='POST'){a.rd=Object.assign({},a.rd);a.rd[me]=(a.msgs||[]).length;return R({chat:chatOut(a)})}
+  if(p==='/api/chat/send'&&m==='POST'){var t=str(b.text,1000),j=getJob(a.jobId);if(!t)throw E(400,'Hãy nhập tin nhắn');
+    if(a.st<1)throw E(403,'Chỉ nhắn được sau khi doanh nghiệp đã xem hồ sơ và chưa từ chối');
+    if(limited('chat'+u.id,30,60000))throw E(429,'Bạn nhắn quá nhanh, hãy đợi một chút');
+    var other=me==='S'?'B':'S',old=a.msgs||[],quiet=old.slice((a.rd||{})[other]||0).some(function(x){return x.f===me});
+    a.msgs=old.concat([{f:me,t:t,at:Date.now()}]).slice(-500);a.rd=Object.assign({},a.rd);a.rd[me]=a.msgs.length;
+    if(!quiet){var mm='Tin nhắn mới về vị trí '+j.t;if(me==='S')notifyJob(j.uid,mm);else notify(a.uid,mm)}
+    return R({chat:chatOut(a)})}
+  throw E(404,'Không tìm thấy chức năng này')}
 /* quản trị */
 var LB={draft:'Bản nháp',pending:'Chờ duyệt',removed:'Đã gỡ',hidden:'Đang ẩn do báo cáo',closed:'Đã đóng',expired:'Hết hạn',visible:'Đang hiển thị'};
 function statusOf(j,n){if(j.draft)return'draft';if(j.pending)return'pending';if(j.rm)return'removed';if(n>=cfg().repHide)return'hidden';if(j.closed)return'closed';if(j.dl&&j.dl<today())return'expired';return'visible'}
@@ -394,6 +410,7 @@ async function dispatch(m,p,url,b,ctx){var R=function(o){return{status:200,body:
     if(cho.indexOf(p)<0||(p.indexOf('/api/admin/')===0&&m!=='GET'))throw E(403,'Tài khoản giảng viên chỉ được xem phần theo dõi thực tập');
     if(p==='/api/sync'){var mine=(((b.changes||{}).users||{}).up||[]).filter(function(x){return x&&x.id===u.id});b={changes:{users:{up:mine}}}}}
   if(p.indexOf('/api/admin/')===0){if(u.role!=='A')throw E(403,'Chỉ quản trị viên mới dùng được chức năng này');return adminHandle(u,p,m,url,b)}
+  if(p.indexOf('/api/chat')===0)return chatHandle(u,p,m,b);
   if(p==='/api/jobs/view'&&m==='POST'){var j=getJob(Number(b.jid));if(u.role==='S'&&j&&isOpen(j)){var now=Date.now(),ex=D.views.find(function(v){return v.jid===j.id&&v.uid===u.id});if(!ex)D.views.push({jid:j.id,uid:u.id,n:1,last:now});else if(now-ex.last>600000){ex.n++;ex.last=now}}return R({ok:true})}
   if(p==='/api/billing'&&m==='GET'){if(u.role!=='B'&&u.role!=='S')throw E(403,'Không áp dụng cho tài khoản này');var en2=PAY.enabled(E_),mine=D.orders.filter(function(o){return o.uid===u.id}).slice(-20).reverse().map(orderOut);
     return R({ok:true,on:!!cfg().billingOn,providers:Object.keys(en2).filter(function(k){return en2[k]}).map(function(k){return{id:k,name:PAY.names[k]}}),catalog:catalogFor(u.role),bill:billInfo(u),orders:mine})}

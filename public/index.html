@@ -325,6 +325,7 @@ body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px
       <button data-tab="S7" aria-pressed="false">Tạo CV</button>
       <button data-tab="S2" aria-pressed="false">Đơn ứng tuyển</button>
       <button data-tab="S1" aria-pressed="false">Tin đã lưu</button>
+      <button data-tab="S8" aria-pressed="false">Tin nhắn<span class="badge" id="msS" hidden></span></button>
       <button data-tab="S4" aria-pressed="false">Thông báo<span id="bgS"></span></button>
       <button data-tab="S5" aria-pressed="false" hidden>Gói và thanh toán</button>
     </div></nav>
@@ -342,6 +343,7 @@ body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px
       </div>
       <div id="cvDoc" class="cvdoc"></div>
     </div>
+    <div class="pane" data-p="S8" hidden></div>
     <div class="pane" data-p="S6" hidden>
       <form class="find" id="findS" role="search"><input type="search" id="findSq" placeholder="Tìm kiếm việc làm, thực tập..." aria-label="Tìm kiếm việc làm"><button class="btn">Tìm kiếm</button></form>
       <div id="homeS"></div>
@@ -394,9 +396,11 @@ body.r-S .wrap,body.r-B .wrap{margin:0 auto;padding-left:16px;padding-right:16px
       <button data-tab="B1" aria-pressed="false">Đăng tin tuyển dụng</button>
       <button data-tab="B4" aria-pressed="false">Báo cáo và thống kê</button>
       <button data-tab="B2" aria-pressed="false">Tài khoản doanh nghiệp</button>
+      <button data-tab="B8" aria-pressed="false">Tin nhắn<span class="badge" id="msB" hidden></span></button>
       <button data-tab="B3" aria-pressed="false">Thông báo<span id="bgB"></span></button>
       <button data-tab="B5" aria-pressed="false" hidden>Gói và thanh toán</button>
     </div></nav>
+    <div class="pane" data-p="B8" hidden></div>
     <div class="pane" data-p="B6" hidden><div id="homeB"></div></div>
     <div class="pane" data-p="B4" hidden><div id="bStats"></div></div>
     <div class="pane" data-p="B5" hidden><div id="billB"></div></div>
@@ -1321,6 +1325,73 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   else if(b.id==='evOk'){var x=fa(+b.getAttribute('data-id'));x.ev={k:+$('evK').value,a:+$('evA').value,t:+$('evT').value,n:$('evN').value.trim()};save();$('dm').close();renderAll();toast('Đã lưu đánh giá')}});
 $('bm').addEventListener('input',renderMine);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('/sw.js').catch(function(){});
+})();
+</script>
+<style>
+.badge{margin-left:auto;min-width:20px;padding:0 6px;border-radius:10px;background:#e5484d;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.chat{display:grid;grid-template-columns:270px 1fr;height:min(620px,calc(100vh - 140px));min-height:380px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.clist{overflow-y:auto;border-right:1px solid var(--line)}
+.clist button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer}
+.clist button[aria-pressed="true"]{background:color-mix(in srgb,var(--brand) 14%,transparent)}
+.clist .tx{flex:1;min-width:0}.clist .tx b,.clist .tx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbox{display:flex;flex-direction:column;min-width:0;min-height:0}
+.chead{padding:10px 14px;border-bottom:1px solid var(--line)}
+.cmsgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:75%;align-self:flex-start;background:color-mix(in srgb,var(--muted) 16%,transparent);border-radius:14px;padding:7px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--brand);color:var(--brand-ink)}.msg small{display:block;font-size:11px;opacity:.7}
+.csend{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);align-items:flex-end}.csend textarea{flex:1;min-height:42px;height:42px;margin:0;resize:vertical}
+.cquick{margin:0 10px;width:auto}
+@media (max-width:700px){.chat{grid-template-columns:1fr;grid-template-rows:170px 1fr;height:75vh}.clist{border-right:0;border-bottom:1px solid var(--line)}body.chatting #dock,body.chatting #fab{display:none}}
+</style>
+<script>
+/* Mục Tin nhắn */
+(function(){
+var sel=0,drawn='',busy=false,reading=false;
+var IC='M4 5h16v11H9l-5 4zM8 9h8M8 12h5';
+['S8','B8'].forEach(function(t){document.querySelector('.side [data-tab="'+t+'"]').insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC+'"/></svg>')});
+function inChat(){return (S.role==='S'&&curTab==='S8')||(S.role==='B'&&curTab==='B8')}
+function mine(){return S.apps.filter(function(a){var j=jobOf(a.jobId);return j&&(S.role==='S'?a.uid===S.uid:j.uid===myCo())&&(a.st>=1||(a.msgs||[]).length)})}
+function unread(a){return (a.msgs||[]).slice((a.rd||{})[S.role]||0).filter(function(m){return m.f!==S.role}).length}
+function who(a){return S.role==='S'?coOf(jobOf(a.jobId)):a.name}
+function lastAt(a){var m=a.msgs||[];return m.length&&m[m.length-1].at||0}
+/* cập nhật từ máy chủ mà không làm hàng đợi đồng bộ tưởng là mình vừa sửa */
+function merge(c){var a=fa(c.id);if(!a)return;var k=String(a.id),clean=LAST.apps&&LAST.apps[k]===JSON.stringify(a);
+  a.msgs=c.msgs;a.rd=c.rd;a.st=clean?c.st:a.st;if(clean)LAST.apps[k]=JSON.stringify(a)}
+function badge(){if(S.role!=='S'&&S.role!=='B')return;var n=mine().reduce(function(t,a){return t+unread(a)},0),el=$('ms'+S.role);el.hidden=!n;el.textContent=n>99?'99+':n}
+function draw(){
+  badge();document.body.classList.toggle("chatting",inChat());if(!inChat())return;
+  var pane=document.querySelector('[data-p="'+curTab+'"]'),L=mine().sort(function(a,b){return lastAt(b)-lastAt(a)||b.id-a.id});
+  if(!L.some(function(a){return a.id===sel}))sel=L.length?L[0].id:0;
+  if(!L.length){pane.innerHTML='<div class="empty card">'+(S.role==='S'?'Chưa có cuộc trò chuyện. Bạn nhắn được sau khi doanh nghiệp xem hồ sơ ứng tuyển.':'Chưa có cuộc trò chuyện. Hãy chuyển một ứng viên sang “Đang xem” để nhắn tin.')+'</div>';drawn='';return}
+  var a=fa(sel),j=jobOf(a.jobId),key=curTab+':'+sel+':'+(a.st>=1);
+  if(drawn!==key||!pane.querySelector('.chat')){drawn=key;
+    var quick=S.role==='B'&&a.st>=1?'<select class="cquick" aria-label="Mẫu trả lời nhanh"><option value="">Mẫu trả lời nhanh…</option>'+qrList().map(function(x,i){return '<option value="'+i+'">'+esc(x.n)+'</option>'}).join('')+'</select>':'';
+    pane.innerHTML='<div class="chat"><div class="clist"></div><div class="cbox"><div class="chead"><b>'+esc(who(a))+'</b><div class="co">'+esc(j.t)+'</div></div><div class="cmsgs" aria-live="polite"></div>'+
+      (a.st>=1?quick+'<form class="csend"><textarea maxlength="1000" placeholder="Nhập tin nhắn, Enter để gửi" aria-label="Tin nhắn"></textarea><button class="btn">Gửi</button></form>':'<p class="co" style="padding:10px 14px;margin:0">Cuộc trò chuyện đã đóng.</p>')+'</div></div>'}
+  var list=pane.querySelector('.clist'),top=list.scrollTop;
+  list.innerHTML=L.map(function(x){var n=unread(x),m=(x.msgs||[])[(x.msgs||[]).length-1];return '<button type="button" data-conv="'+x.id+'" aria-pressed="'+(x.id===sel)+'"><span class="ini">'+esc(String(who(x)).charAt(0).toUpperCase())+'</span><span class="tx"><b>'+esc(who(x))+'</b><span class="co">'+esc(m?(m.f===S.role?'Bạn: ':'')+m.t:jobOf(x.jobId).t)+'</span></span>'+(n?'<span class="badge">'+n+'</span>':'')+'</button>'}).join('');
+  list.scrollTop=top;
+  var box=pane.querySelector('.cmsgs'),n=(a.msgs||[]).length,end=box.scrollHeight-box.scrollTop-box.clientHeight<60,sig=sel+':'+n;
+  if(box.getAttribute('data-sig')!==sig){box.setAttribute('data-sig',sig);
+    box.innerHTML=n?a.msgs.map(function(m){return '<div class="msg'+(m.f===S.role?' me':'')+'">'+esc(m.t)+(m.at?'<small>'+new Date(m.at).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})+'</small>':'')+'</div>'}).join(''):'<div class="co">Chưa có tin nhắn. Hãy gửi lời chào.</div>';
+    if(end||!n||a.msgs[n-1].f===S.role)box.scrollTop=box.scrollHeight}
+  if(unread(a)&&!reading&&!document.hidden){reading=true;api('/api/chat/read','POST',{id:sel}).then(function(r){reading=false;if(r.ok){merge(r.chat);draw()}})}
+}
+function poll(){if(busy||document.hidden||(S.role!=='S'&&S.role!=='B'))return;busy=true;
+  api('/api/chat').then(function(r){busy=false;if(!r.ok)return;r.items.forEach(merge);draw()})}
+var tick=0;setInterval(function(){tick++;if(inChat()?tick%4===0:tick%30===0)poll()},1000);
+var base=renderAll;renderAll=function(){base();draw()};
+window.openChat=function(id){sel=id;showTab(S.role+'8');scrollTo(0,0);poll()};
+['S8','B8'].forEach(function(t){
+  document.querySelector('.side [data-tab="'+t+'"]').addEventListener('click',function(){poll()});
+  var pane=document.querySelector('[data-p="'+t+'"]');
+  function send(){var ta=pane.querySelector('.csend textarea'),btn=pane.querySelector('.csend button'),text=ta.value.trim(),id=sel;if(!text||btn.disabled)return;btn.disabled=true;
+    api('/api/chat/send','POST',{id:id,text:text}).then(function(r){btn.disabled=false;if(!r.ok){toast(r.error||'Không gửi được');return}ta.value='';merge(r.chat);draw();ta.focus()})}
+  pane.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-conv]');if(b){sel=+b.getAttribute('data-conv');draw()}});
+  pane.addEventListener('submit',function(e){e.preventDefault();send()});
+  pane.addEventListener('keydown',function(e){if(e.target.tagName==='TEXTAREA'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
+  pane.addEventListener('change',function(e){if(e.target.className!=='cquick'||e.target.value==='')return;var x=qrList()[+e.target.value],a=fa(sel);pane.querySelector('textarea').value=x.t.replace(/\{ten\}/g,a.name||'bạn').replace(/\{congty\}/g,S.co||'chúng tôi');e.target.value=''});
+});
 })();
 </script>
 <canvas id="snow" aria-hidden="true"></canvas>
